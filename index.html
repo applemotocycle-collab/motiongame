@@ -254,6 +254,110 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 .rr-q{display:flex;flex-direction:column;gap:8px;min-width:0}.rr-q h2{margin:0;font-size:20px;color:#fbf6ea;letter-spacing:.05em}.rr-q p{margin:0;font-size:16px;line-height:1.55}.rr-q .eb{font-size:13px;letter-spacing:.14em;color:var(--amber2)}.rr-q .rr-s{font-size:14px;color:rgba(244,239,228,.72)}.rr-q .msg{font-size:15px;line-height:1.5;padding:7px 11px}.rr-fb:empty{display:none}
 .rr-q .row{justify-content:flex-end}.rr-q .btn{min-height:46px}.rr-f{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rr-f .disp{font-family:inherit;color:var(--paper);text-align:left;border:0;padding:5px 12px}.rr-f .disp.cur{box-shadow:inset 0 0 0 2px var(--amber2)}.rr-f .num{font-size:24px}
 .rr .opts.o1{grid-template-columns:1fr;gap:6px}.rr .opts.o1 .opt{text-align:left;padding:4px 14px;min-height:44px;font-size:16px}
+
+/* ===== 高手路線（老師 2026-12-31）===== */
+#title .sub{margin-bottom:18px}
+#route{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 0 16px}
+#route button{position:relative;text-align:left;padding:10px 16px 11px;min-height:64px;border-radius:12px;border:1.5px solid rgba(244,239,228,.32);background:rgba(16,20,44,.5);color:var(--paper);transition:background .2s,border-color .2s,transform .12s;overflow:hidden}
+#route button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--amber2),var(--amber));transform:scaleY(0);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+#route button.on{border-color:var(--amber2);background:rgba(58,44,22,.72)}
+#route button.on::before{transform:none}
+#route button:active{transform:translateY(1px)}
+#route b{display:block;font-size:18px;letter-spacing:.08em;line-height:1.35}
+#route span{display:block;font-size:13.5px;line-height:1.45;color:rgba(244,239,228,.74)}
+#route button.on b{color:var(--amber2)}
+#title .resume .row{flex-wrap:wrap}
+#albBtn{color:var(--amber2);border-color:rgba(255,207,122,.5)}
+/* 影像缺損：畫面轉灰＋雜訊帶；修復後掃過一道光、恢復顏色 */
+#sc,#sc3{transition:filter .9s ease}
+#scene.lost #sc,#scene.lost #sc3{filter:grayscale(.92) brightness(.74) contrast(1.06)}
+#scene.lost.weak #sc,#scene.lost.weak #sc3{filter:grayscale(.45) brightness(.86)}
+#scene.lost::before,#scene.fixed::before{content:"";position:absolute;inset:0;left:var(--sx,0);z-index:2;pointer-events:none}
+#scene.lost::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 4px),linear-gradient(180deg,transparent 0 17%,rgba(255,255,255,.13) 17% 18.4%,transparent 18.4% 41%,rgba(10,14,34,.34) 41% 45%,transparent 45% 47%,rgba(255,255,255,.09) 47% 47.8%,transparent 47.8% 100%);background-size:100% 100%,100% 100%;animation:proNoise 7s steps(1) infinite}
+@keyframes proNoise{0%,100%{background-position:0 0,0 0}18%{background-position:0 0,0 -46px}21%{background-position:0 0,0 30px}24%{background-position:0 0,0 0}61%{background-position:0 0,0 22px}64%{background-position:0 0,0 -90px}67%{background-position:0 0,0 0}}
+#scene.lost.weak::before{opacity:.5}
+#scene.fixed::before{background:linear-gradient(102deg,rgba(255,240,205,0) 38%,rgba(255,240,205,.62) 50%,rgba(255,240,205,0) 62%);background-size:260% 100%;animation:proFix .95s cubic-bezier(.3,.1,.3,1) both}
+@keyframes proFix{from{background-position:120% 0}to{background-position:-60% 0;opacity:0}}
+#scene.lost::after{content:attr(data-lost);position:absolute;left:calc(var(--sx,0px) + 26px);top:84px;z-index:3;pointer-events:none;white-space:nowrap;padding:5px 14px 6px 15px;background:rgba(14,18,42,.8);box-shadow:inset 4px 0 0 var(--red);color:#fff3d6;font-size:15px;font-weight:600;letter-spacing:.05em}
+/* 左右分割：左上圖表和下方圖表的時間軸對齊 */
+#scene.split{--sx:var(--sp)}
+#scene.split #xt{right:auto;width:calc(var(--sp) - 4px)}
+#scene.split #sc,#scene.split #sc3{left:var(--sp);width:calc(100% - var(--sp))}
+#scene.split #grain{left:var(--sp)}
+#scene.split #ruler::before{content:"";position:absolute;inset:-7px -20px -3px;border-radius:10px;background:rgba(14,18,42,.74)}
+#scene.split #ruler{left:calc(var(--sp) + (100% - var(--sp))/2);width:calc((100% - var(--sp))*.8)}
+/* 作答區。高手路線以圖表為主，下半部比一般路線高一點；重做時先顯示解題方法 */
+.pro #scene{flex-basis:47%}
+.pro #panel{padding-bottom:22px}
+.pro-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#proSee{flex:0 0 auto;position:relative;min-height:32px;padding:3px 14px 4px;border-radius:16px;border:1px solid rgba(255,207,122,.55);background:rgba(242,168,59,.1);color:var(--amber2);font-size:14px;letter-spacing:.03em}
+#proSee::after{content:"";position:absolute;inset:-8px -10px}
+#proQ{display:contents}
+#proHow{display:none}
+#panel.how #proHow{display:flex;flex-direction:column;align-items:flex-start;gap:inherit}
+#panel.how #proQ,#panel.how #proFb,#panel.how .row,#panel.how #proSee{display:none}
+#proHow .msg{align-self:stretch}
+.clue{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:5px}
+.clue li{counter-increment:c;position:relative;padding:7px 12px 7px 38px;border-radius:8px;background:rgba(10,13,28,.4);box-shadow:inset 0 0 0 1px rgba(244,239,228,.1);font-size:16px;line-height:1.45;transition:background .35s,box-shadow .35s}
+.clue li::before{content:counter(c);position:absolute;left:13px;top:7px;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+.clue li.ok{background:rgba(95,176,138,.2);box-shadow:inset 3px 0 0 var(--ok)}
+.clue li.ok::before{color:#a9e2c1}
+#panel .pro-re{font-size:14.5px;color:var(--amber2)}
+.pro-in{flex:1 1 200px;min-width:0;padding:7px 12px 8px;font-size:15.5px;line-height:1.5}
+.pro-left{display:block;margin-top:2px;font-size:14px;color:rgba(244,239,228,.72)}
+#panel .pro-data{padding:8px 12px;border-radius:8px;background:rgba(10,13,28,.45);box-shadow:inset 0 0 0 1px rgba(244,239,228,.12);font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:2px 20px}
+.pro-data span{white-space:nowrap}.pro-data b{color:var(--amber2);font-weight:700}
+#proFb:empty{display:none}
+.pro-kp .keys{grid-template-columns:repeat(5,43px);grid-auto-rows:40px}
+.pro-kp .keys button{padding:0}
+.pro-kp .keys .fn{grid-column:span 2}
+.pro-kp .rr-f{min-width:0;justify-content:center}
+.pro-kp .disp{flex:0 1 74px;overflow:hidden}
+.pro-kp .disp .num{white-space:nowrap}
+.pro-kp .disp .num.old{opacity:.5}
+@media (max-height:800px){.pro #scene{flex-basis:44%} .pro #panel{padding:10px 14px 20px;gap:8px} .pro #panel h2{font-size:17px} .pro #panel p,.pro #panel .msg{font-size:15px;line-height:1.5} .pro #panel .msg{padding:8px 10px} .pro #panel .btn{min-height:44px;font-size:16px} .clue{gap:4px}.clue li{font-size:15px;padding:5px 10px 5px 32px;line-height:1.4}.clue li::before{left:10px;top:5px}.pro-kp .keys{grid-auto-rows:36px}.pro-kp .disp{flex-basis:62px}#panel .pro-data{font-size:14px;padding:6px 10px}.pro-left{font-size:13.5px}}
+@media (max-height:680px){.pro #scene{flex-basis:41%}}
+@media (max-width:1100px){.pro-kp{gap:8px}.pro-kp .keys{grid-template-columns:repeat(5,39px);gap:4px}.pro-kp .disp{padding:4px 10px}.rr-f .num{font-size:22px}.pro-kp .disp .num small{font-size:13px;margin-left:4px}.pro-kp .disp .lbl{font-size:13px}}
+/* 行程紀錄卡 */
+.rec-ov{z-index:46}
+.rec-ov.full{top:0}
+.rec{position:relative;width:min(900px,94vw);max-height:100%;overflow:auto;background:linear-gradient(180deg,#f8f3e7,#ece4d2);color:#232a4a;border-radius:14px;padding:clamp(16px,2.8vh,26px) clamp(18px,2.4vw,30px) clamp(14px,2.2vh,20px);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(120,96,52,.28);animation:cardIn .45s cubic-bezier(.2,.8,.2,1) both}
+.rec.gold{box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 4px #d9a13a,inset 0 0 0 6px #fff3cf,inset 0 0 0 7px #c58b27}
+.rec-h{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:12px;border-bottom:1.5px solid rgba(60,56,70,.2)}
+.rec-n{font-size:14px;letter-spacing:.14em;font-weight:700;color:#a45e10}
+.rec h2{margin:3px 0 0;font-size:clamp(21px,3.4vh,27px);letter-spacing:.06em;line-height:1.3;color:#1b2140}
+.rec-m{flex:0 0 auto;text-align:right;font-size:14px;line-height:1.6;color:#5d5a63;font-variant-numeric:tabular-nums}
+.rec-b{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(16px,2.2vw,26px);padding:clamp(12px,2.2vh,18px) 0}
+.rec-b canvas{display:block;width:100%;height:clamp(210px,38vh,300px);border-radius:10px;box-shadow:0 8px 22px rgba(40,34,24,.35)}
+.rec-t h3{margin:0 0 3px;font-size:14px;letter-spacing:.1em;color:#a45e10}
+.rec-t p{margin:0 0 clamp(10px,2vh,16px);font-size:clamp(15px,2.2vh,17px);line-height:1.68}
+.rec-t .src{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:#77717a}
+.rec-f{display:flex;align-items:center;gap:16px}
+.rec-s{flex:0 0 auto;padding:5px 14px 6px;border:2.5px solid #4a5f8f;border-radius:6px;color:#3b4f7f;font-size:18px;font-weight:800;letter-spacing:.14em;transform:rotate(-4deg);opacity:.9}
+.rec.gold .rec-s{border-color:#b4472f;color:#a93c25}
+.rec.new .rec-s{animation:proStamp .42s .55s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes proStamp{from{opacity:0;transform:rotate(-4deg) scale(2.1)}to{opacity:.9;transform:rotate(-4deg)}}
+.rec-d{flex:1;font-size:14px;line-height:1.5;color:#5d5a63}
+.rec .btn{flex:0 0 auto}
+/* 行程紀錄冊 */
+.alb-ov{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:3vh 3vw;background:rgba(8,10,26,.84);animation:ovIn .25s ease both}
+.alb{width:min(1060px,95vw);max-height:100%;overflow:auto;background:linear-gradient(180deg,#26305a,#1a2246);border-radius:16px;border:1px solid rgba(244,239,228,.14);box-shadow:0 30px 80px rgba(0,0,0,.5);padding:clamp(18px,3.4vh,30px) clamp(18px,2.6vw,34px);color:var(--paper);animation:cardIn .4s cubic-bezier(.2,.8,.2,1) both}
+.tex .alb{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.14)),var(--f2) repeat;background-size:auto,360px}
+.alb .rec-n{color:var(--amber2)}
+.alb h2{margin:4px 0 6px;font-size:clamp(22px,3.8vh,30px);letter-spacing:.06em;color:#fbf6ea}
+.alb p{margin:0 0 clamp(12px,2.4vh,20px);font-size:16px;line-height:1.6;color:rgba(244,239,228,.8)}
+.alb-g{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.2vw,14px)}
+.alb-i{display:flex;flex-direction:column;text-align:left;padding:8px 8px 12px;border:0;border-radius:10px;background:linear-gradient(180deg,#f8f3e7,#e8dfcb);color:#232a4a;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .15s}
+.alb-i:active{transform:translateY(2px)}
+.alb-i canvas{display:block;width:100%;height:clamp(84px,15vh,118px);border-radius:6px}
+.alb-i b{margin:9px 4px 2px;font-size:13px;letter-spacing:.08em;color:#a45e10}
+.alb-i span{margin:0 4px;font-size:14.5px;line-height:1.45;font-weight:600}
+.alb-i.gold{box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px #d9a13a,inset 0 0 0 4.5px #fff3cf}
+.alb-i.no{background:rgba(10,13,28,.3);box-shadow:inset 0 0 0 1.5px rgba(244,239,228,.2);color:rgba(244,239,228,.55);cursor:default}
+.alb-i.no canvas{background:repeating-linear-gradient(0deg,rgba(244,239,228,.05) 0 1px,transparent 1px 5px),rgba(10,13,28,.35)}
+.alb-i.no b{color:rgba(255,207,122,.6)}
+.alb .row{justify-content:flex-end;margin-top:clamp(12px,2.4vh,20px)}
+@media (prefers-reduced-motion:reduce){#scene.lost::before,#scene.fixed::before,.rec.new .rec-s{animation:none}#scene.fixed::before{display:none}#sc,#sc3{transition:none}}
 </style>
 </head>
 <body>
@@ -262,6 +366,7 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
     <button class="t" id="titleBtn" aria-label="回到遊戲首頁">悠遊台北</button><span class="stage" id="stageName">開場</span>
     <div id="dots"></div>
     <span class="sp"></span>
+    <button class="tbtn" id="albBtn" style="display:none">行程紀錄 0 / 5</button>
     <button class="tbtn" id="sndBtn">音效：開</button>
     <a class="tbtn" id="homeBtn" href="https://applemotocycle-collab.github.io/science/">返回理化實驗基地</a>
   </div>
@@ -272,7 +377,8 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 </div>
 <div id="title"><div class="shade"></div><button id="egg101" aria-label="台北 101"><span class="tip"></span></button><div class="box">
   <h1>悠遊台北</h1>
-  <div class="sub">跨年這天，全家開車玩了台北一整天，行車紀錄器錄下了每一段路。<br>元旦早上，用這些紀錄把行程畫成 x-t 圖與 v-t 圖，完成理化作業。</div>
+  <div class="sub" id="routeSub">跨年這天，全家開車玩了台北一整天，行車紀錄器錄下了每一段路。<br>元旦早上，用這些紀錄把行程畫成 x-t 圖與 v-t 圖，完成理化作業。</div>
+  <div id="route" role="group" aria-label="選擇路線"><button data-r="std"><b>一般路線</b><span>從讀圖開始，答錯有提示</span></button><button data-r="pro"><b>高手路線</b><span>推理題，沒有選擇題和提示</span></button></div>
   <div class="resume" id="resume" style="display:none"></div>
   <div class="row"><button class="btn" id="startBtn">開始遊戲</button></div>
   <div class="lvls"><span>選關</span><button id="start1">1</button><button id="start2">2</button><button id="start3">3</button><button id="start4">4</button><button id="start5">5</button></div>
@@ -1788,7 +1894,7 @@ function showResultCard(){ const o=document.createElement('div'); o.className='r
   const inp=o.querySelector('#rcSeat'); inp.oninput=()=>{ RC.seat=inp.value.replace(/[^0-9A-Za-z-]/g,'').slice(0,4); if(inp.value!==RC.seat) inp.value=RC.seat; drawRC(cv); };
   o.querySelector('#rcClose').onclick=()=>{ SFX.tap(); o.remove(); };
   o.querySelector('#rcSave').onclick=()=>{ SFX.tap(); drawRC(cv); let url; try{ url=cv.toDataURL('image/png'); }catch(e){ url=null; }
-    const fn=`悠遊台北成果卡${RC.seat?'-'+RC.seat:''}.png`; const m=document.createElement('div'); m.className='rc-ov'; m.style.background='#080a1a';
+    const fn=`悠遊台北${typeof PRO!=='undefined'&&PRO.on?'高手':''}成果卡${RC.seat?'-'+RC.seat:''}.png`; const m=document.createElement('div'); m.className='rc-ov'; m.style.background='#080a1a';
     m.innerHTML=url?`<div class="rc-save"><img src="${url}" alt="成果卡"><p>平板：在圖片上<b>長按</b>，選「加入照片」或「儲存影像」。電腦：按下面的「下載圖片」。</p><div class="rc-bar"><a class="btn" id="rcDl" href="${url}" download="${fn}" style="text-decoration:none;display:inline-flex;align-items:center">下載圖片</a><button class="btn ghost" id="rcBack">返回</button></div></div>`
       :`<div class="rc-save"><p>這台裝置無法產生圖片，請直接截圖成果卡。</p><div class="rc-bar"><button class="btn ghost" id="rcBack">返回</button></div></div>`;
     document.body.appendChild(m); m.querySelector('#rcBack').onclick=()=>{ SFX.tap(); m.remove(); }; };
@@ -1987,6 +2093,468 @@ document.getElementById('start4').onclick=()=>{ unlock(); SFX.tap(); keepSave();
 document.getElementById('start5').onclick=()=>{ unlock(); SFX.tap(); keepSave(); document.getElementById('title').style.display='none'; resize(); L5.start(); };
 document.getElementById('start2').onclick=()=>{ unlock(); SFX.tap(); keepSave(); document.getElementById('title').style.display='none'; resize(); L2.start(); };
 resumeUI(); resize(); requestAnimationFrame(loop);
+</script>
+<script>
+"use strict";
+// 高手路線：各題可用的數字組合（純函式；驗算程式 verify.js 會把每一組都重算一遍）
+const PG={};
+// 等速度分段的位置函式：N＝[[t,x],...]
+PG.at=(N,t)=>{ if(t<=N[0][0]) return N[0][1]; for(let i=1;i<N.length;i++) if(t<=N[i][0]) return N[i-1][1]+(N[i][1]-N[i-1][1])*(t-N[i-1][0])/(N[i][0]-N[i-1][0]); return N[N.length-1][1]; };
+// 第 1 關：起點 x0；+v1 走 d1 秒；停 d2 秒；再往前到最遠點 P（第 tU 秒）；迴轉後 −v4 開到終點（第 T 秒）
+PG.clue=function(){ const A=[]; for(let x0=5;x0<=35;x0+=5) for(let d1=2;d1<=5;d1++) for(let v1=2;v1<=10;v1++){ const s1=v1*d1; if(s1%5||s1>30) continue; const x1=x0+s1;
+  for(let d2=2;d2<=4;d2++) for(let P=x1+5;P<=60;P+=5) for(let d3=2;d3<=5;d3++){ const v3=(P-x1)/d3; if(v3%1||v3>10||v3<2||v3===v1) continue;
+    for(let v4=4;v4<=10;v4++) for(let xE=0;xE<P;xE+=5){ const B=P-xE, d4=B/v4; if(d4%1||d4<2||d4>6) continue; const T=d1+d2+d3+d4, D=xE-x0, L=(P-x0)+B; if(T>14||T<11||D===0||B<20||v4===v3||v4===v1) continue;
+      A.push({x0,v1,d1,d2,v4,T,D,L,F:P-x0,B,P,tU:T-d4,N:[[0,x0],[d1,x1],[d1+d2,x1],[d1+d2+d3,P],[T,xE]]}); } } } return A; };
+// 第 2 關 A：同方向追上。只有前 2 秒的影像，之後兩車都維持等速度
+PG.meet=function(){ const A=[]; for(const xc of [0,5,10]) for(let vc=6;vc<=10;vc++) for(let vs=2;vs<=vc-2;vs++) for(let gap=10;gap<=20;gap+=5){ const t=gap/(vc-vs), x=xc+vc*t; if(t%1||t<4||t>7||x%5||x>55) continue; A.push({xc,vc,xs:xc+gap,vs,gap,t,x}); } return A; };
+// 第 2 關 B：你的車在 10 m 停 d 秒後前進，對向垃圾車（速度為負）開過來
+PG.oncome=function(){ const A=[]; for(let d=2;d<=4;d++) for(let vc=4;vc<=10;vc++) for(let vt=3;vt<=8;vt++) for(let xt=40;xt<=60;xt+=5){ const near=xt-vt*d, gap=near-10, u=gap/(vc+vt), t=d+u, x=10+vc*u; if(u%1||u<2||x%5||t>9||t<4||x>50||vc===vt) continue; A.push({d,vc,vt,xt,near,gap,u,t,x}); } return A; };
+// 第 2 關 C：三段速度的車＋等速度的機車。車較快、一樣快、機車較快各一段，順序不固定；兩個交點都不在分段的時刻
+PG.same=function(){ const A=[]; const ORD=[[0,1,2],[2,1,0],[1,0,2],[0,2,1],[1,2,0],[2,0,1]];
+  for(const [oi,o] of ORD.entries()) for(const vs of [3,4,5,6]) for(const vf of [8,9,10]) for(const vl of [0,1,2]) for(let d1=3;d1<=4;d1++) for(let d2=3;d2<=4;d2++) for(let d3=3;d3<=4;d3++) for(let xs=0;xs<=25;xs+=5) for(let xc=0;xc<=35;xc+=5){
+    if(vf-vs<3||vs-vl<3||xs===xc) continue; const V=o.map(k=>[vf,vs,vl][k]), t=[0,d1,d1+d2,d1+d2+d3], T=t[3], X=[xc]; [d1,d2,d3].forEach((d,i)=>X.push(X[i]+V[i]*d)); if(Math.max(...X)>60||xs+vs*T>60) continue;
+    const N=t.map((q,i)=>[q,X[i]]), g=q=>PG.at(N,q)-(xs+vs*q), Z=[]; let ok=true; for(let i=0;i<3;i++){ const a=g(t[i]), b=g(t[i+1]); if(Math.abs(b)<1e-9||Math.abs(a)<1e-9){ ok=false; break; } if(a*b<0) Z.push(t[i]+(t[i+1]-t[i])*a/(a-b)); }
+    if(!ok||Z.length!==2||Z.some(z=>z%1||t.some(q=>Math.abs(q-z)<1))) continue; if(t.slice(1,3).some(q=>Math.abs(g(q))<5)) continue;
+    A.push({ord:oi,vs,xs,xc,V,N,T,a:t[1],b:t[2],Z,who:V.map(v=>v>vs?0:v===vs?1:2)}); } return A; };
+// 第 3 關：由 v-t 圖畫 x-t 圖。四段等速度，有停車、有往回；A 給起點，B 只給停車那段的位置
+PG.vx=function(kind){ const A=[], PAT=kind==='A'?['FSBF','FFSB','FBSF','FSFB']:['BSFF','BSFB','FSBF','FBSF','BFSB','FFSB'];
+  const U=[]; for(let d=2;d<=5;d++) for(let v=2;v<=10;v++) if(v*d%5===0&&v*d<=30) U.push([d,v]); const S=[[2,0],[3,0]];
+  for(const p of PAT){ const rec=(i,seg)=>{ if(i===4){ const T=seg.reduce((s,q)=>s+q[0],0); if(T<10||T>13) return; let x=0; const X=[0]; for(const [d,v] of seg){ x+=d*v; X.push(x); } const lo=Math.min(...X), hi=Math.max(...X); if(hi-lo>50||hi-lo<20||X[4]===0) return;
+        const sp=new Set(seg.map(q=>Math.abs(q[1]))); if(sp.size<4) return;
+        for(let x0=Math.max(5,-lo);x0<=60-hi;x0+=5){ let t=0; const N=[[0,x0]], G=[]; seg.forEach(([d,v],k)=>{ G.push({t0:t,t1:t+d,v}); t+=d; N.push([t,x0+X[k+1]]); }); const o={p,T,x0,G,N}; if(kind==='B'){ const s=G.find(g=>g.v===0); o.tk=s.t0+1; o.xk=PG.at(N,o.tk); if(o.xk===x0||o.xk<10||o.xk>50) continue; } A.push(o); } return; }
+      const c=p[i]; for(const [d,v] of (c==='S'?S:U)){ const vv=c==='B'?-v:v; if(i&&seg[i-1][1]===vv) continue; rec(i+1,[...seg,[d,vv]]); } }; rec(0,[]); } return A; };
+// 第 4 關：靜止 → 加速到 V1 → 等速度 → 穿過 0 變成 −V2 → 等速度 → 停下
+PG.far=function(){ const A=[]; for(let V1=4;V1<=10;V1+=2) for(let V2=4;V2<=10;V2+=2) for(let a=1;a<=3;a++) for(let b=1;b<=4;b++) for(let c=2;c<=6;c++) for(let d=0;d<=4;d++) for(let e=1;e<=3;e++){
+    const c1=V1*c/(V1+V2), c2=c-c1; if(c1%1) continue; const T=a+b+c+d+e; if(T<10||T>16) continue; if(V1/a>4||V2/e>5||(V1+V2)/c>4) continue;
+    const P=V1*(a/2+b+c1/2), M=V2*(c2/2+d+e/2), D=P-M, L=P+M, ok1=q=>Math.abs(q*10-Math.round(q*10))<1e-9; if(P%1||M%1||D===0||P>45||Math.abs(D)>=P||!ok1(L/T)||!ok1(D/T)) continue; if(V1===V2&&a===e&&b===d) continue;
+    const N=[[0,0],[a,V1],[a+b,V1],[a+b+c,-V2]]; if(d) N.push([a+b+c+d,-V2]); N.push([T,0]);
+    for(let x0=Math.max(5,Math.ceil(Math.max(0,-D)/5)*5);x0+P<=60&&x0<=30;x0+=5) A.push({T,V1,V2,a,b,c,c1,c2,d,e,P,M,D,L,x0,tz:a+b+c1,vr:Math.round(L/T*10)/10,vv:Math.round(D/T*10)/10,N}); } return A; };
+// 第 5 關：車速 v、反應 r 秒、加速度 −a、車頭離停止線 d0；k＞0 超過停止線 k 公尺，k＜0 停在線前
+PG.brake=function(){ const A=[]; for(const v of [6,8,9,10,12]) for(const a of [2,3,4]) for(const r of [0.5,1,1.5]){ const B=v*v/2/a, R=v*r, tb=v/a; if(B%1||R%1||tb%1) continue; const S=R+B; if(S>36||S<16) continue; for(const k of [-4,-3,-2,-1,1,2,3,4,5]){ const d0=S-k, m=(d0-B)/v; if(m<0.15||Math.abs(m*10-Math.round(m*10))>1e-9||Math.abs(m-r)<0.09) continue; A.push({v,a,r,d0,R,B,S,tb,k,m:Math.round(m*10)/10}); } } return A; };
+if(typeof module!=='undefined') module.exports=PG;
+// 第 1 關的線索檢查（遊戲與驗算共用同一份規則）。N＝五個點 [[t,x],...]
+const PG0=typeof PG!=='undefined'?PG:require('./gen.js');
+function clueOK(D,N){ const X=t=>PG0.at(N,t), eq=(a,b)=>Math.abs(a-b)<1e-6, S=N.slice(1).map((p,i)=>({t0:N[i][0],t1:p[0],v:(p[1]-N[i][1])/(p[0]-N[i][0])})); const e=D.d1+D.d2;
+  let c1=true; for(let t=0;t<=D.d1;t++) if(!eq(X(t),D.x0+D.v1*t)) c1=false;
+  let c2=true; for(let t=D.d1;t<=e;t++) if(!eq(X(t),X(D.d1))) c2=false; if(!(X(Math.min(D.T,e+1))>X(e)+1e-6)||!(X(D.d1-1)<X(D.d1)-1e-6)) c2=false;
+  const k=S.findIndex(s=>s.v<-1e-9), c3=k>0&&S.slice(k).every(s=>eq(s.v,-D.v4))&&S.slice(0,k).some(s=>s.v>1e-9);
+  const c4=eq(N[N.length-1][1]-N[0][1],D.D), c5=eq(N.slice(1).reduce((s,p,i)=>s+Math.abs(p[1]-N[i][1]),0),D.L); return [c1,c2,c3,c4,c5]; }
+if(typeof module!=='undefined') module.exports=clueOK;
+// ===== 高手路線（老師 2026-12-31 要求）=====
+// 和一般路線分開：自己的題目、存檔（yoyoTaipei-pro-v1）、收集品（行程紀錄）與成果卡。一般路線的題目、存檔、成績都不受影響。
+// 規則：沒有選擇題，也沒有方法提示。錯 1、2 次只說「照你的答案會怎樣」；錯 3 次公布答案，再用同類型的新數字自己做對一次才能前進
+// （第 2 組起給算法、第 3 組起把數字代進算式，所以不會卡死）。一次就做對＝金色。
+// 要換掉「兩車相遇」（第 2 關）或「反應時間」（第 5 關）的題目：改 PLV[2].items、PLV[5].items，其他程式不用動。
+const pEl=id=>document.getElementById(id);
+const pOnce=(id,f)=>{ const b=pEl(id); if(b) b.onclick=()=>{ b.onclick=null; f(b); }; };   // 連點只算一次
+const PRO={on:false,n:0,k:0,set:1,tries:0,busy:false,I:null,D:null,R:null,res:[],best:{},rec:{},done:[],cur:0};
+const PNAME={1:'線索重建',2:'兩車同圖',3:'只剩車速',4:'去而復返',5:'紅燈煞停'};
+const PSCENE={1:1,2:1,3:3,4:3,5:5}, PROAD={1:'廣州街',2:'廣州街',3:'敬業三路',4:'敬業三路',5:'信義路五段'}, PDIST={1:'萬華區',2:'萬華區',3:'中山區',4:'中山區',5:'信義區'};
+const PCLK={1:8*3600+15*60,2:8*3600+20*60,3:13*3600+40*60,4:13*3600+50*60,5:17*3600+20*60};
+const pTime=n=>{ const s=PCLK[n]; return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0'); };
+// 顏色：你的車＝琥珀色（全遊戲一致），另一輛車＝藍色
+const PC={car:'#f2a83b',car2:'#ffcf7a',oth:'#5aa9f0',oth2:'#b5dafc',ink:'#fff3d6',bad:'#e86c5c',ok:'#7fd0a6'};
+const PF=(w,s)=>`${w} ${s}px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`;
+const nn=v=>v<0?`−${Math.abs(v)}`:String(v);                 // 負號用全形寬度的減號
+// 算式裡的「加一個可能是負的數」：15 ＋（−5）；外面還要再包一層時用中括號
+const pSum=(a,b)=>b<0?`${a} ＋（${nn(b)}）`:`${a} ＋ ${b}`, pGrp=(a,b)=>b<0?`［${pSum(a,b)}］`:`（${pSum(a,b)}）`;
+const PSETS={};
+function pSet(kind,arg){ const key=kind+(arg||''), A=PSETS[key]||(PSETS[key]=PG[kind](arg)); let o; do o=A[Math.floor(Math.random()*A.length)]; while(A.length>1&&o===PSETS['_'+key]); return PSETS['_'+key]=o; }
+
+/* ---------- 圖表 ---------- */
+function pRR(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+const AX_X=(T,o)=>Object.assign({title:'位置－時間關係圖（x-t 圖）',T,y0:0,y1:60,ys:10,ym:5,ylab:'x（m）'},o||{});
+const AX_V=(T,o)=>Object.assign({title:'速度－時間關係圖（v-t 圖）',T,y0:-10,y1:10,ys:2,ym:1,ylab:'v（m/s）',sign:true},o||{});
+// 畫座標軸，回傳座標換算。o.bands＝[[t0,t1,顏色]]
+function pAx(c,w,h,o){ const a=Object.assign({l:58,r:w-18,t:34,b:h-40},o.pad||{}), TX=t=>a.l+(a.r-a.l)*t/o.T, TY=y=>a.b-(a.b-a.t)*(y-o.y0)/(o.y1-o.y0), mul=(v,s)=>Math.abs(v/s-Math.round(v/s))<1e-6;
+  c.clearRect(0,0,w,h); if(o.bg){ const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#1f2850'); g.addColorStop(1,'#1a2245'); c.fillStyle=g; c.fillRect(0,0,w,h); }
+  c.textBaseline='alphabetic'; c.textAlign='left'; c.font=PF(600,14); c.fillStyle='#ffcf7a'; c.fillText(o.title,a.l+16,22);
+  for(const [t0,t1,col] of (o.bands||[])){ c.fillStyle=col; c.fillRect(TX(t0),a.t,TX(t1)-TX(t0),a.b-a.t); }
+  c.lineWidth=1; c.font=PF(400,13); const ts=(a.r-a.l)/o.T<24?2:1;
+  for(let y=o.y0;y<=o.y1+1e-6;y+=o.ym){ const Y=TY(y), M=mul(y,o.ys); c.strokeStyle=M?'rgba(244,239,228,.16)':'rgba(244,239,228,.06)'; c.beginPath(); c.moveTo(a.l,Y); c.lineTo(a.r,Y); c.stroke(); if(M){ c.fillStyle='rgba(244,239,228,.78)'; c.textAlign='right'; const v=Math.round(y*10)/10; c.fillText(o.sign?(v>0?'+'+v:nn(v)):nn(v),a.l-8,Y+4); } }
+  for(let t=0;t<=o.T+1e-6;t+=1){ const X=TX(t), M=mul(t,ts); c.strokeStyle=M?'rgba(244,239,228,.13)':'rgba(244,239,228,.05)'; c.beginPath(); c.moveTo(X,a.t); c.lineTo(X,a.b); c.stroke(); if(M){ c.fillStyle='rgba(244,239,228,.78)'; c.textAlign='center'; c.fillText(t,X,a.b+18); } }
+  const Y0=TY(Math.max(0,o.y0)); c.strokeStyle='rgba(244,239,228,.75)'; c.lineWidth=1.6; c.beginPath(); c.moveTo(a.l,a.t-4); c.lineTo(a.l,a.b); c.moveTo(a.l,Y0); c.lineTo(a.r+4,Y0); c.stroke();
+  c.fillStyle='rgba(244,239,228,.88)'; c.textAlign='left'; c.fillText(o.ylab,6,a.t-10); c.textAlign='right'; c.fillText('t（s）',a.r,a.b+34); c.textAlign='left';
+  return {a,TX,TY,T:o.T,IT:X=>(X-a.l)/(a.r-a.l)*o.T,IY:Y=>o.y0+(a.b-Y)/(a.b-a.t)*(o.y1-o.y0)}; }
+function pLine(c,A,P,col,w,o={}){ if(!P||P.length<2) return; c.save(); if(o.clip!==false){ c.beginPath(); c.rect(A.a.l-6,A.a.t-8,A.a.r-A.a.l+12,A.a.b-A.a.t+16); c.clip(); } c.strokeStyle=col; c.lineWidth=w; c.lineJoin='round'; c.lineCap='round'; if(o.dash) c.setLineDash(o.dash); if(o.al) c.globalAlpha=o.al; c.beginPath(); P.forEach((p,i)=>i?c.lineTo(A.TX(p[0]),A.TY(p[1])):c.moveTo(A.TX(p[0]),A.TY(p[1]))); c.stroke(); c.restore(); }
+function pDot(c,X,Y,r,fill,st,w=2){ c.beginPath(); c.arc(X,Y,r,0,7); c.fillStyle=fill; c.fill(); if(st){ c.lineWidth=w; c.strokeStyle=st; c.stroke(); } }
+// 標籤：會自動留在 b（l,r,t,b）裡面
+function pTag(c,txt,X,Y,o={}){ const s=o.s||14; c.font=PF(700,s); const w=c.measureText(txt).width+16, h=s+12; let x=o.mid?X-w/2:X+12, y=Y+(o.dy===undefined?-h-12:o.dy); const b=o.box; if(b){ if(!o.mid&&x+w>b.r) x=X-12-w; x=Math.max(b.l,Math.min(b.r-w,x)); if(y<b.t) y=Y+14; if(y+h>b.b) y=b.b-h; } c.fillStyle=o.bg||'rgba(16,20,44,.92)'; pRR(c,x,y,w,h,6); c.fill(); c.fillStyle=o.col||PC.ink; c.textAlign='left'; c.textBaseline='alphabetic'; c.fillText(txt,x+8,y+h-(h-s)/2-1.5); return [x,y,w,h]; }
+// 標籤：在點的四周找一個不壓到線條的位置。L＝圖上的折線
+function pFree(c,A,txt,t,y,L,o={}){ const s=o.s||13; c.font=PF(700,s); const w=c.measureText(txt).width+16, h=s+12, X=A.TX(t), Y=A.TY(y), b=o.box||A.a, g=o.gap||10, P=[]; let best=null;
+  for(const N of L) for(let i=1;i<N.length;i++){ const x0=A.TX(N[i-1][0]), y0=A.TY(N[i-1][1]), x1=A.TX(N[i][0]), y1=A.TY(N[i][1]), n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/6)); for(let k=0;k<=n;k++) P.push([x0+(x1-x0)*k/n,y0+(y1-y0)*k/n]); }
+  for(const [dx,dy] of [[g,-h-g],[g,g],[-w-g,-h-g],[-w-g,g],[-w/2,-h-g-3],[-w/2,g+3],[g+6,-h/2],[-w-g-6,-h/2]]){ const x=X+dx, q=Y+dy; let k=0; if(x<b.l||x+w>b.r) k+=60; if(q<b.t-(o.up||0)||q+h>b.b) k+=60; for(const p of P) if(p[0]>x-4&&p[0]<x+w+4&&p[1]>q-4&&p[1]<q+h+4) k++; if(!best||k<best[0]) best=[k,x,q]; }
+  return pTag(c,txt,best[1]-12,best[2],{s,col:o.col,bg:o.bg,dy:0}); }
+function pPulse(c,X,Y,r=12){ const u=(performance.now()%1400)/1400; c.beginPath(); c.arc(X,Y,r+18*u,0,7); c.strokeStyle=`rgba(255,207,122,${(1-u)*.95})`; c.lineWidth=3; c.stroke(); dirty=true; }
+// 從某點拉虛線到兩軸
+function pGuide(c,A,t,y,base){ const X=A.TX(t),Y=A.TY(y); c.save(); c.setLineDash([5,5]); c.lineWidth=1.5; c.strokeStyle='rgba(255,226,160,.6)'; c.beginPath(); c.moveTo(A.a.l,Y); c.lineTo(X,Y); c.lineTo(X,A.TY(base||0)); c.stroke(); c.restore(); }
+// 線下面積：t0～t1，橫軸上方與下方分開上色
+function pArea(c,A,N,t0,t1,cp,cn){ if(t1<=t0) return; const Y0=A.TY(0), P=[]; const add=t=>P.push([t,PG.at(N,t)]); add(t0); for(const p of N) if(p[0]>t0&&p[0]<t1) add(p[0]); for(let i=1;i<N.length;i++){ const [a,u]=N[i-1],[b,v]=N[i]; if(u*v<0){ const z=a+(b-a)*u/(u-v); if(z>t0&&z<t1) P.push([z,0]); } } add(t1); P.sort((p,q)=>p[0]-q[0]);
+  for(const s of [1,-1]){ c.fillStyle=s>0?cp:cn; c.beginPath(); c.moveTo(A.TX(t0),Y0); for(const [t,v] of P) c.lineTo(A.TX(t),A.TY(s>0?Math.max(0,v):Math.min(0,v))); c.lineTo(A.TX(t1),Y0); c.closePath(); c.fill(); } }
+const AR_P='rgba(242,190,80,.42)', AR_N='rgba(232,120,100,.42)';
+
+/* ---------- 拖曳 ---------- */
+let pPid=null, pTgt=null;
+function pBind(cv,get){ const xy=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
+  cv.addEventListener('pointerdown',e=>{ const g=get(); if(!g||!g.down||g.lock||pPid!==null) return; const h=g.down(xy(e)); dirty=true; if(h==='tap'){ SFX.tap(); return; } if(h){ pPid=e.pointerId; pTgt=g; try{ cv.setPointerCapture(e.pointerId); }catch(_){} SFX.lift(); } });
+  cv.addEventListener('pointermove',e=>{ if(pPid!==e.pointerId||!pTgt) return; if(!pTgt.lock&&pTgt.move) pTgt.move(xy(e)); dirty=true; });
+  const end=e=>{ if(pPid!==e.pointerId) return; pPid=null; const g=pTgt; pTgt=null; SFX.drop(); if(g&&g.up) g.up(); dirty=true; }; cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); }
+pBind(gc,()=>G.pro); pBind(sc,()=>W.proDrag);
+// 可拖曳的圓點折線。o：N 點、free[i]＝'xy'｜'y'｜''（不可動）、dt、dy 吸附間距、y0,y1 範圍
+function pNodes(o){ const E=Object.assign({cur:-1,moved:new Set(),off:[0,0]},o); const r1=v=>Math.round(v*100)/100;
+  E.down=p=>{ const A=E.A; if(!A) return false; let k=-1,bd=44; E.N.forEach((n,i)=>{ if(!E.free[i]) return; const d=Math.hypot(A.TX(n[0])-p.x,A.TY(n[1])-p.y)-(i===E.cur?6:0); if(d<bd){ bd=d; k=i; } }); if(k<0) return false; E.cur=k; E.off=[A.TX(E.N[k][0])-p.x,A.TY(E.N[k][1])-p.y]; if(E.on) E.on(k); return true; };
+  E.move=p=>{ const k=E.cur; if(k<0) return; const A=E.A, n=E.N[k]; let t=n[0], y=Math.round(A.IY(p.y+E.off[1])/E.dy)*E.dy; y=Math.max(E.y0,Math.min(E.y1,y)); if(E.free[k]==='xy'){ t=Math.round(A.IT(p.x+E.off[0])/E.dt)*E.dt; const lo=E.N[k-1][0]+E.dt, hi=(k+1<E.N.length?E.N[k+1][0]-E.dt:A.T); t=Math.max(lo,Math.min(hi,t)); } t=r1(t); y=r1(y); if(t!==n[0]||y!==n[1]){ E.N[k]=[t,y]; E.moved.add(k); SFX.tick(); if(E.on) E.on(k); proReady(true); } };
+  E.paint=(c,A,s={})=>{ E.A=A; const lock=s.lock||s.done; const col=s.col||PC.car, N=E.N; if(!s.done) pLine(c,A,N,'rgba(255,207,122,.18)',12); pLine(c,A,N,s.done?col:PC.car2,s.done?5:3.5);
+    if(E.cur>=0&&!lock) pGuide(c,A,N[E.cur][0],N[E.cur][1],E.base);
+    N.forEach((n,i)=>{ const X=A.TX(n[0]),Y=A.TY(n[1]); if(!E.free[i]||lock) pDot(c,X,Y,s.done?6:7,col,'rgba(20,24,44,.9)'); else { pDot(c,X,Y,15,'rgba(242,168,59,.22)'); pDot(c,X,Y,8.5,i===E.cur?'#fff':PC.ink,PC.car,3); } });
+    if(!lock){ if(E.cur>=0){ const n=N[E.cur]; pTag(c,`${n[0]} s，${nn(n[1])} ${E.unit}`,A.TX(n[0]),A.TY(n[1]),{box:A.a,s:15}); } else if(E.tip){ const i=E.free.findIndex(f=>f), X=A.TX(N[i][0]), Y=A.TY(N[i][1]); pPulse(c,X,Y); pTag(c,E.tip,X,Y,{box:A.a,s:14,col:PC.car2}); } } };
+  return E; }
+
+/* ---------- 作答流程 ---------- */
+function proReady(on){ const b=pEl('proOk'); if(b) b.disabled=!on; }
+function proLock(on){ if(G.pro) G.pro.lock=on; if(W.proDrag) W.proDrag.lock=on; panel.querySelectorAll('button').forEach(b=>{ if(b.id!=='proSkip') b.disabled=on; }); dirty=true; }
+function proSay(cls,h){ const f=pEl('proFb'); if(!f) return; f.innerHTML=h?`<div class="msg ${cls}">${h}</div>`:''; const r=panel.querySelector('.row'); if(r) r.scrollIntoView({block:'nearest'}); }
+function proRow(h){ const r=panel.querySelector('.row'); if(r) r.innerHTML=h; }
+function proAsk(){ const L=PLV[PRO.n], I=PRO.I=L.items[PRO.k]; PRO.tries=0; PRO.busy=false; tick=null; W.recOn=false; if(PRO.set>1||!I.share) PRO.D=I.gen(); const D=PRO.D; dots(L.items.length,PRO.res,PRO.k);
+  // 重做時先看解題方法，再換到題目；題目上方留一顆按鈕，隨時可以回來看
+  const redo=PRO.set>1, how=redo?`<div id="proHow"><p class="pro-re">換了一組新的數字，自己做對一次就能繼續。</p><div class="msg hint"><b>解題方法</b><br>${I.how}${PRO.set>2?`<br>${I.sub(D)}`:''}</div><button class="btn" id="proHowX">開始作答</button></div>`:'';
+  setPanel(`<div class="pro-h"><h2>${I.title}</h2>${redo?'<button id="proSee">看解題方法</button>':''}</div>${how}<div id="proQ">${I.q(D)}</div><div id="proFb"></div><div class="row"><button class="btn" id="proOk" disabled>${I.btn||'驗證'}</button></div>`);
+  panel.classList.toggle('how',redo); if(redo){ const sw=on=>{ SFX.tap(); panel.classList.toggle('how',on); panel.scrollTop=0; }; pEl('proHowX').onclick=()=>sw(false); pEl('proSee').onclick=()=>sw(true); }
+  panel.scrollTop=0; I.begin(D); pEl('proOk').onclick=proCheck; dirty=true; }
+function proCheck(){ if(PRO.busy) return; PRO.busy=true; SFX.tap(); const L=PLV[PRO.n], I=PRO.I, D=PRO.D, r=I.grade(D); proLock(true);
+  if(r.ok){ const first=PRO.set===1&&PRO.tries===0; PRO.res[PRO.k]=first?'ok':'dim'; SFX.good(); dots(L.items.length,PRO.res,PRO.k+1);
+    const after=()=>{ setPanel(`<h2>${I.title}</h2><div id="proFb"></div><div class="row"></div>`); proSay('good',`<b>${first?'一次就做對。':'做對了。'}</b>${I.why(D)}`); const last=PRO.k>=L.items.length-1; proRow(`<button class="btn" id="proNx">${last?`完成第 ${PRO.n} 關`:'下一題'}</button>`); pOnce('proNx',()=>{ SFX.tap(); if(last){ proFinish(); return; } PRO.k++; PRO.set=1; proAsk(); }); dirty=true; };
+    if(I.win){ proSay('good',I.say||'驗證通過，正在重現這段紀錄。'); I.win(D,after); } else after(); return; }
+  PRO.tries++; const left=(PRO.set===1?3:2)-PRO.tries;   // 還能再試時，改過答案按鈕才會亮，連點不會多算一次
+  if(left>0){ SFX.hint(); const go=()=>{ proSay('',''); proRow(`<button class="btn" id="proOk">${I.btn||'驗證'}</button><div class="msg hint pro-in">${r.msg||'不對，再想一次。'}<span class="pro-left">還可以再試 ${left} 次。</span></div>`); pEl('proOk').onclick=proCheck; proLock(false); if(I.retry) I.retry(D,r); proReady(false); PRO.busy=false; dirty=true; }; if(I.bad) I.bad(D,r,go); else go(); return; }
+  SFX.answer(); setPanel(`<h2>${I.title}</h2><div id="proFb"></div><div class="row"></div>`); proSay('ans','正在顯示正確答案。');
+  const show=()=>{ proSay('ans',`<b>正確的推法</b><br>${I.solve(D)}`); proRow('<button class="btn" id="proNx">換一組數字再做一次</button>'); pOnce('proNx',()=>{ SFX.tap(); PRO.set++; proAsk(); }); dirty=true; }; if(I.lose) I.lose(D,show); else show(); }
+// 播放：T 秒、speed 倍速，at(t) 更新畫面；可以跳過。stops＝要停格的時刻（畫面剛好停在那一刻，讓學生看清楚）
+function proPlay(T,speed,at,done,still,stops){ let t=0, over=false, hold=0; const Q=(stops||[]).filter(q=>q>0&&q<=T); W.recOn=!still; at(0); proRow('<button class="btn ghost" id="proSkip">跳過動畫</button>'); const fin=()=>{ if(over) return; over=true; tick=null; W.recOn=false; at(T); dirty=true; done(); }; const b=pEl('proSkip'); if(b) b.onclick=()=>{ SFX.tap(); fin(); };
+  tick=dt=>{ if(hold>0){ hold-=dt; dirty=true; if(hold<=0&&t>=T) fin(); return; } t=Math.min(T,t+dt*speed); if(Q.length&&t>=Q[0]){ t=Q.shift(); hold=1.4; } at(t); dirty=true; if(t>=T&&hold<=0) fin(); }; }
+// 數字鍵盤（含小數點）。F＝[{name,unit,ns}]，ns＝不帶正負號的量
+function pPad(F){ return `<div class="kp pro-kp"><div class="rr-f">${F.map((f,i)=>`<button class="disp" data-f="${i}"><span class="lbl">${f.name}</span><span class="num"></span></button>`).join('')}</div><div class="keys">${['1','2','3','刪除','4','5','6','正負','7','8','9','0','.'].map(k=>`<button data-k="${k}" class="${k.length>1?'fn':''}">${k}</button>`).join('')}</div></div>`; }
+function pPadWire(F){ const V=F.map(()=>({s:'',neg:false,old:false})); let cur=0; const num=v=>v.s===''?null:(v.neg?-1:1)*parseFloat(v.s); const D=[...panel.querySelectorAll('.pro-kp .disp')];
+  const draw=()=>{ D.forEach((d,i)=>{ const v=V[i], e=v.s===''; d.classList.toggle('cur',i===cur&&F.length>1); const q=d.querySelector('.num'); q.className='num'+(e?' empty':'')+(v.old?' old':''); q.innerHTML=`${v.neg?'−':(!e&&!F[i].ns&&num(v)>0?'+':'')}${e?'?':v.s}<small>${F[i].unit}</small>`; }); proReady(V.every(v=>num(v)!==null)); };
+  D.forEach(d=>d.onclick=()=>{ cur=+d.dataset.f; SFX.tap(); draw(); });
+  panel.querySelectorAll('.pro-kp .keys button').forEach(b=>b.onclick=()=>{ const v=V[cur], k=b.dataset.k; SFX.tick(); if(v.old){ if(/[\d.]/.test(k)) v.s=''; v.old=false; } if(k==='刪除') v.s=v.s.slice(0,-1); else if(k==='正負') v.neg=!v.neg; else if(k==='.'){ if(!v.s.includes('.')) v.s=(v.s||'0')+'.'; } else if(v.s.replace('.','').length<4) v.s=(v.s==='0'?'':v.s)+k; draw(); });
+  draw(); return {val:()=>V.map(num),clear:i=>{ V[i].s=''; V[i].neg=false; draw(); },focus:i=>{ cur=i; draw(); },again:()=>{ V.forEach(v=>{ v.old=true; }); draw(); },draw}; }
+const pEq=(a,b)=>a!==null&&Math.abs(a-b)<1e-9;
+/* ---------- 畫面元件 ---------- */
+// 影像缺損：畫面轉灰，修復後恢復顏色
+function pLost(txt,weak){ scene.classList.toggle('lost',!!txt); scene.classList.toggle('weak',!!txt&&!!weak); if(txt){ scene.dataset.lost=txt; scene.classList.remove('fixed'); } else { scene.classList.remove('fixed'); void scene.offsetWidth; scene.classList.add('fixed'); SFX.reveal(); } }
+// 左右分割：左上圖表和下方圖表的時間軸對齊，右上是車子畫面
+function proSplit(on){ scene.classList.toggle('split',on); if(on){ const g=pEl('gwrap'); scene.style.setProperty('--sp',(g.offsetLeft+g.offsetWidth+6)+'px'); } resize(); }
+addEventListener('resize',()=>{ if(scene.classList.contains('split')) proSplit(true); });
+const pTopPad=()=>{ const d=gc.getBoundingClientRect().left-xtc.getBoundingClientRect().left; return {l:d+58,r:d+GW-18,t:34,b:XH-42}; };
+function pTri(x,y,col,k=1){ sx.fillStyle=col; sx.strokeStyle='rgba(10,14,34,.75)'; sx.lineWidth=1.5; sx.beginPath(); sx.moveTo(x-10*k,y-14*k); sx.lineTo(x+10*k,y-14*k); sx.lineTo(x,y); sx.closePath(); sx.fill(); sx.stroke(); }
+// 另一輛車：機車同方向（靠路邊），垃圾車在對向車道
+function pOther(g,kind,x){ const im=I[kind==='truck'?'gtruck':'scooter']; if(!im||!im.width) return; const far=kind==='truck', cw=(far?7.2*0.94:1.85)*g.S, ch=cw*im.height/im.width, base=far?g.roadTop+0.81*g.Hr:g.carB+g.Hr*0.006, X=wx2s(x,g); W.othLoc=[X,base-ch-12]; if(X<-cw||X>SW+cw) return;
+  sx.fillStyle='rgba(0,0,0,.22)'; sx.beginPath(); sx.ellipse(X,base-1,cw*.46,Math.max(3,ch*.05),0,0,7); sx.fill(); sx.save(); sx.translate(X,0); sx.scale(far?-1:1,1); sx.drawImage(im,-cw/2,base-ch,cw,ch); sx.restore(); pTri(X,base-ch-12,PC.oth); }
+function pNames(oth){ const [cx,cy]=W.loc||[0,0], [ox,oy]=W.othLoc||[-999,0], near=Math.abs(cx-ox)<86; if(ox>-60&&ox<SW+60) pTag(sx,oth,ox,oy-16,{mid:true,s:13,dy:-26,col:PC.oth2}); pTag(sx,'你的車',cx,near?Math.min(cy,oy-16)-24:cy,{mid:true,s:13,dy:-34,col:PC.car2}); }
+// 上方的道路縮圖 0–60 m：兩車離得太遠、畫面放不下時，也看得到彼此的位置
+function pStrip(L){ const x0=Math.max(360,SW*.36), x1=SW-30, y=15, X=x=>x0+(x1-x0)*Math.max(-1,Math.min(61,x))/60; sx.fillStyle='rgba(14,18,42,.9)'; pRR(sx,x0-22,-12,x1-x0+44,46,10); sx.fill(); sx.fillStyle='rgba(244,239,228,.3)'; sx.fillRect(x0,y,x1-x0,3); sx.font=PF(500,12); sx.textAlign='center'; for(let m=0;m<=60;m+=10){ sx.fillStyle='rgba(244,239,228,.75)'; sx.fillRect(X(m)-.75,y-3,1.5,9); sx.fillText(m+' m',X(m),y+15.5); } sx.textAlign='left'; for(const o of L) pTri(X(o.x),y,o.col,.8); }
+function pHud(txt,col,dx=0){ if(!txt) return; sx.font=PF(700,17); const w=sx.measureText(txt).width+34, x=SW/2-w/2+dx, y=scene.classList.contains('split')?90:66; sx.fillStyle='rgba(14,18,42,.9)'; pRR(sx,x,y,w,38,19); sx.fill(); sx.fillStyle=col||PC.car2; sx.textAlign='left'; sx.fillText(txt,x+17,y+25); }
+const pMid=(a,b)=>{ W.cam=Math.max(5,Math.min(55,(a+b)/2)); };
+// 可拖曳的（時刻，位置）標記，也可以直接點圖
+function pMark(t,x,tip){ const M={t,x,used:false,off:[0,0]}; M.down=p=>{ const A=M.A; if(!A) return false; const X=A.TX(M.t),Y=A.TY(M.x); if(Math.hypot(X-p.x,Y-p.y)<54){ M.off=[X-p.x,Y-p.y]; M.used=true; return true; } if(p.x>A.a.l-20&&p.x<A.a.r+16&&p.y>A.a.t-16&&p.y<A.a.b+16){ M.off=[0,0]; M.used=true; M.move(p); return true; } return false; };
+  M.move=p=>{ const A=M.A, t=Math.max(0,Math.min(A.T,Math.round(A.IT(p.x+M.off[0])))), x=Math.max(0,Math.min(60,Math.round(A.IY(p.y+M.off[1])/5)*5)); if(t!==M.t||x!==M.x){ M.t=t; M.x=x; SFX.tick(); } proReady(true); };
+  M.paint=(c,A,o={})=>{ M.A=A; const X=A.TX(M.t),Y=A.TY(M.x), col=o.bad?PC.bad:PC.ink; pGuide(c,A,M.t,M.x,0); pDot(c,X,Y,19,'rgba(255,243,214,.14)'); c.strokeStyle=col; c.lineWidth=2.5; c.beginPath(); c.arc(X,Y,12,0,7); c.stroke(); pDot(c,X,Y,3.5,col); if(!M.used) pPulse(c,X,Y,14); pTag(c,M.used?`${M.t} s，${M.x} m`:tip,X,Y,{box:A.a,s:15,col:M.used?PC.ink:PC.car2}); }; return M; }
+// 兩車的位置線，畫到 t 為止
+const pCut=(N,t)=>{ const P=N.filter(p=>p[0]<t); P.push([t,PG.at(N,t)]); return P; };
+// 兩條線的名稱放在線的末端；兩車很近時上下錯開，順序和線的上下一致
+function pEnds(c,A,P,ta,ca,Q,tb,cb){ const p=P[P.length-1], q=Q[Q.length-1], H=25, G=H+3, o={s:13,bg:'rgba(20,28,66,.8)',dy:0}; let a=A.TY(p[1])-H/2, b=A.TY(q[1])-H/2; if(Math.abs(a-b)<G){ const m=(a+b)/2, s=a<=b?-1:1; a=m+s*G/2; b=m-s*G/2; } const lo=Math.min(a,b), hi=Math.max(a,b)+H, d=Math.max(0,A.a.t-6-lo)-Math.max(0,hi-A.a.b); pTag(c,ta,A.TX(p[0])+3,a+d,Object.assign({col:ca},o)); pTag(c,tb,A.TX(q[0])+3,b+d,Object.assign({col:cb},o)); }
+
+/* ---------- 五關 ---------- */
+const PLV={};
+// 第 1 關：只給線索，自己推出整張 x-t 圖
+const pClues=D=>[`最初 ${D.d1} 秒，速度都是 ${sg(D.v1)} m/s`,`接著停車 ${D.d2} 秒，再繼續往前開`,`途中只迴轉一次，之後都以 ${sg(-D.v4)} m/s 開到最後`,`整段 ${D.T} 秒的位移是 ${sg(D.D)} m`,`整段 ${D.T} 秒的路徑長是 ${D.L} m`];
+PLV[1]={ story:`<b>紀錄 1｜${pTime(1)} 廣州街</b>　記憶卡受損，影像不見了，只剩下幾條文字線索。`,
+ steps:['拖曳圖上的<b class="k">圓點</b>，畫出符合<b class="k">每一條線索</b>的 x-t 圖。只有一種畫法能全部符合。','這條路線不給提示。同一題錯 3 次會公布答案，再換一組數字自己做。每題都一次做對，行程紀錄會有<b class="k">金框</b>。'], note:'0 m 標記是原點，往前開的方向為正。換段時速度瞬間改變是理想化；車速和迴轉都是示意，不代表這些路段的實際交通規定。',
+ items:[{ title:'由線索推出 x-t 圖', gen:()=>pSet('clue'),
+  q:D=>`<ol class="clue">${pClues(D).map((s,i)=>`<li data-c="${i}">${s}</li>`).join('')}</ol>`,
+  how:'先用位移推出終點。前進的總長與往回的總長，相加是路徑長，相減是位移，可以推出最遠的位置；再用往回的速度推出迴轉的時刻。',
+  sub:D=>`第 ${D.d1} 秒的位置 ＝ ${D.x0} ＋ ${D.v1} × ${D.d1}<br>終點 ＝ ${pSum(D.x0,D.D)}<br>前進的總長 ＝${pGrp(D.L,D.D)}÷ 2<br>往回的時間 ＝ 往回的總長 ÷ ${D.v4}`,
+  begin(D){ const E=this.E=pNodes({N:[[0,D.x0],...[1,2,3].map(i=>[Math.round(D.T*i/4),D.x0]),[D.T,D.x0]],free:['','xy','xy','xy','y'],dt:1,dy:5,y0:0,y1:60,unit:'m',tip:'按住圓點拖曳'});
+    E.on=()=>{ const k=Math.max(0,E.cur), n=E.N[k], p=E.N[k-1]; W.carX=n[1]; W.rec=n[0]; W.face=p&&p[1]>n[1]?-1:1; follow(); }; E.on(); if(PRO.set===1) pLost('影像缺損，只剩文字線索');
+    const g=G.pro={t:null,done:false,down:E.down,move:E.move,draw(){ const A=pAx(gx,GW,GH,AX_X(D.T)); E.paint(gx,A,{lock:g.lock,done:g.done}); if(g.t!==null){ pLine(gx,A,pCut(E.N,g.t),PC.car2,6); pDot(gx,A.TX(g.t),A.TY(PG.at(E.N,g.t)),8,'#fff',PC.car,3); } }}; },
+  grade(D){ const n=clueOK(D,this.E.N).filter(x=>!x).length; return n?{msg:`有 ${n} 條線索和你的圖對不起來。`}:{ok:true}; },
+  run(D,cb){ const g=G.pro, li=[...panel.querySelectorAll('.clue li')]; this.E.N=D.N.map(p=>p.slice()); this.E.cur=-1; g.done=true; pLost(null); const at=t=>{ g.t=t; W.rec=t; W.carX=PG.at(D.N,t); W.face=t>=D.tU?-1:1; follow(); [t>=D.d1,t>=D.d1+D.d2,t>=D.tU+1,t>=D.T,t>=D.T].forEach((b,i)=>{ if(b&&li[i]) li[i].classList.add('ok'); }); }; proPlay(D.T,1.8,at,()=>{ PRO.R=D; cb(); }); },
+  win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },
+  why:D=>`前進 ${D.F} m、往回 ${D.B} m，相加是路徑長 ${D.L} m，相減是位移 ${sg(D.D)} m。所以最遠到 ${D.P} m，第 ${D.tU} 秒迴轉。`,
+  solve:D=>`第 ${D.d1} 秒的位置 ＝ ${D.x0} ＋ ${D.v1} × ${D.d1} ＝ ${D.N[1][1]} m，停到第 ${D.d1+D.d2} 秒。<br>終點 ＝ 起點 ＋ 位移 ＝ ${pSum(D.x0,D.D)} ＝ ${D.N[4][1]} m。<br>前進和往回的總長，相加是路徑長 ${D.L} m，相減是位移 ${sg(D.D)} m，所以前進 ${D.F} m、往回 ${D.B} m，最遠到 ${D.P} m。<br>往回要 ${D.B} ÷ ${D.v4} ＝ ${D.B/D.v4} 秒，所以第 ${D.tU} 秒迴轉。` }] };
+
+// 第 2 關：兩輛車畫在同一張 x-t 圖。交點＝位置相同；快慢看線的斜率
+const WHO=['你的車較快','一樣快','機車較快'], WHOC=['rgba(242,168,59,.17)','rgba(244,239,228,.13)','rgba(90,169,240,.18)'];
+PLV[2]={ story:`<b>紀錄 2｜${pTime(2)} 廣州街</b>　離開龍山寺，往大稻埕出發。路上不只你的車。`,
+ steps:['x-t 圖上每條線代表一輛車。位置看<b class="k">車頂的標記</b>。','判斷兩車何時<b class="k">相遇</b>，何時<b class="k">誰比較快</b>。'], note:'兩車在不同車道，相遇是指同一時刻在同一個位置（x 相同）。一直維持等速度、瞬間改變速度，都是理想化。',
+ items:[{ title:'追上前方的機車', btn:'確定', gen:()=>pSet('meet'),
+  q:D=>`<p>前方的機車和你的車同方向前進，兩車都維持等速度。影像只留下前 2 秒。</p><p><b>兩車會在什麼時刻、什麼位置相遇？</b>把標記拖到那一點。</p>`,
+  how:'先從前 2 秒算出兩車的速度，再看兩車相距多遠、每秒追近多少。',
+  sub:D=>`追上的時間 ＝ ${D.gap} ÷（${D.vc} − ${D.vs}）<br>位置 ＝ ${D.xc} ＋ ${D.vc} × 追上的時間`,
+  scene(D){ this.c=t=>D.xc+D.vc*t; this.o=t=>D.xs+D.vs*t; W.pro=null; W.proLane=.32; W.light1=W.light2='green'; W.proTop=g=>{ pOther(g,'scooter',D._o); pNames('機車'); }; W.proHud=()=>{ pStrip([{x:W.carX,col:PC.car},{x:D._o,col:PC.oth}]); pHud(W.hud); }; },
+  begin(D){ this.scene(D); const M=this.M=pMark(1,50,'拖曳標記'); W.rec=2; W.carX=this.c(2); D._o=this.o(2); W.face=1; W.hud=''; pMid(W.carX,D._o); if(PRO.set===1) pLost('第 2 秒之後的影像缺損');
+    const g=G.pro={t:2,done:false,down:M.down,move:M.move,draw:()=>{ const A=pAx(gx,GW,GH,AX_X(10)), P=[[0,this.c(0)],[g.t,this.c(g.t)]], Q=[[0,this.o(0)],[g.t,this.o(g.t)]]; pLine(gx,A,Q,PC.oth,5); pLine(gx,A,P,PC.car,5); pEnds(gx,A,P,'你的車',PC.car2,Q,'機車',PC.oth2); if(g.done&&g.t>=D.t){ const X=A.TX(D.t),Y=A.TY(D.x); pGuide(gx,A,D.t,D.x,0); pDot(gx,X,Y,8,'#fff',PC.car,3); if(g.t<D.t+1) pPulse(gx,X,Y,10); } if(!g.done) M.paint(gx,A,{}); }}; },
+  grade(D){ const {t,x}=this.M; if(t===D.t&&x===D.x) return {ok:true}; const a=this.c(t), b=this.o(t); return {t, msg:a===b?`第 ${t} 秒兩車確實相遇，但不在 ${x} m。`:a<b?`照這個答案，第 ${t} 秒時你的車還在機車後方 ${b-a} m。`:`照這個答案，第 ${t} 秒時你的車已經超前機車 ${a-b} m。`}; },
+  bad(D,r,cb){ const T=Math.min(r.t,(62-D.xc)/D.vc); if(T<=0){ cb(); return; } proPlay(T,2.4,t=>{ W.rec=t; W.carX=this.c(t); D._o=this.o(t); pMid(W.carX,D._o); },cb); },
+  run(D,cb){ G.pro.done=true; pLost(null); const T=Math.min(D.t+1.4,(60-D.xc)/D.vc); proPlay(T,1.5,t=>{ G.pro.t=t; W.rec=t; W.carX=this.c(t); D._o=this.o(t); pMid(W.carX,D._o); W.hud=t===D.t?'位置相同，但你的車比較快':''; },()=>{ W.hud=''; cb(); },false,[D.t]); },
+  win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },
+  why:D=>`第 ${D.t} 秒兩車都在 ${D.x} m，兩條線在這裡相交。交點代表位置相同；那一刻你的車 ${sg(D.vc)} m/s、機車 ${sg(D.vs)} m/s，速度並不相同。`,
+  solve:D=>`從前 2 秒算出速度：你的車 ${sg(D.vc)} m/s，機車 ${sg(D.vs)} m/s。<br>第 0 秒機車領先 ${D.gap} m，你的車每秒追近 ${D.vc} − ${D.vs} ＝ ${D.vc-D.vs} m。<br>追上要 ${D.gap} ÷ ${D.vc-D.vs} ＝ ${D.t} 秒，位置 ＝ ${D.xc} ＋ ${D.vc} × ${D.t} ＝ ${D.x} m。` },
+ { title:'對向來車', btn:'確定', gen:()=>pSet('oncome'),
+  q:D=>`<p>你的車停在 10 m 處等紅燈，第 ${D.d} 秒起以 ${sg(D.vc)} m/s 前進。對向的垃圾車第 0 秒在 ${D.xt} m 處，一直以 ${D.vt} m/s 的速率朝你開來。</p><p><b>兩車會在什麼時刻、什麼位置會車？</b>把標記拖到那一點。</p>`,
+  how:'先算你的車出發時，兩車相距多遠。面對面開的時候，每秒靠近的距離是兩車速率相加。',
+  sub:D=>`第 ${D.d} 秒垃圾車的位置 ＝ ${D.xt} − ${D.vt} × ${D.d}<br>再過的時間 ＝（那時的距離）÷（${D.vc} ＋ ${D.vt}）`,
+  begin(D){ this.c=t=>t<D.d?10:10+D.vc*(t-D.d); this.o=t=>D.xt-D.vt*t; const N=[[0,10],[D.d,10],[10,10+D.vc*(10-D.d)]], Q=[[0,D.xt],[10,D.xt-D.vt*10]]; const sceneAt=t=>{ W.rec=t; W.carX=this.c(t); D._o=this.o(t); W.light1=t<D.d?'red':'green'; W.cam=Math.max(12,Math.min(55,W.carX+4)); }; this.sceneAt=sceneAt;
+    W.proLane=0; W.light2='green'; W.pro=g=>{ pOther(g,'truck',D._o); }; W.proTop=()=>pNames('垃圾車'); W.proHud=()=>{ pStrip([{x:W.carX,col:PC.car},{x:D._o,col:PC.oth}]); pHud(W.hud,null,60); };   // 車子偏左，訊息往右移，不壓到車名
+    W.hud=''; W.face=1; sceneAt(0); if(PRO.set===1) pLost('第 0 秒之後的影像缺損');
+    const M=this.M=pMark(1,30,'拖曳標記'), g=G.pro={t:0,done:false,down:M.down,move:M.move,draw:()=>{ const A=pAx(gx,GW,GH,AX_X(10)), a=pCut(N,Math.max(.001,g.t)), b=pCut(Q,Math.max(.001,g.t)); pLine(gx,A,b,PC.oth,5); pLine(gx,A,a,PC.car,5); if(!g.t){ pDot(gx,A.TX(0),A.TY(10),7,PC.car,'#141a33'); pDot(gx,A.TX(0),A.TY(D.xt),7,PC.oth,'#141a33'); } pEnds(gx,A,a,'你的車',PC.car2,b,'垃圾車',PC.oth2); if(g.done&&g.t>=D.t){ const X=A.TX(D.t),Y=A.TY(D.x); pGuide(gx,A,D.t,D.x,0); pDot(gx,X,Y,8,'#fff',PC.car,3); if(g.t<D.t+1) pPulse(gx,X,Y,10); } if(!g.done) M.paint(gx,A,{}); }}; },
+  grade(D){ const {t,x}=this.M; if(t===D.t&&x===D.x) return {ok:true}; const a=this.c(t), b=this.o(t); return {t, msg:a===b?`第 ${t} 秒兩車確實會車，但不在 ${x} m。`:a<b?`照這個答案，第 ${t} 秒時兩車還相距 ${b-a} m，還沒會車。`:`照這個答案，第 ${t} 秒時兩車早就會過車，已經相距 ${a-b} m。`}; },
+  bad(D,r,cb){ const T=Math.min(r.t,D.d+50/D.vc,D.xt/D.vt); if(T<=0){ cb(); return; } proPlay(T,2.4,this.sceneAt,cb); },
+  run(D,cb){ G.pro.done=true; pLost(null); proPlay(Math.min(D.t+1.6,D.d+50/D.vc,D.xt/D.vt),1.5,t=>{ this.sceneAt(t); G.pro.t=t; W.hud=t===D.t?'位置相同，速度的方向相反':''; },()=>{ W.hud=''; cb(); },false,[D.t]); },
+  win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },
+  why:D=>`第 ${D.t} 秒兩車都在 ${D.x} m。垃圾車的方向和你相反，速度是 ${sg(-D.vt)} m/s，所以它的線往下斜。`,
+  solve:D=>`第 ${D.d} 秒你的車出發時，垃圾車已開到 ${D.xt} − ${D.vt} × ${D.d} ＝ ${D.near} m，兩車相距 ${D.gap} m。<br>兩車面對面開，每秒靠近 ${D.vc} ＋ ${D.vt} ＝ ${D.vc+D.vt} m，再過 ${D.gap} ÷ ${D.vc+D.vt} ＝ ${D.u} 秒會車。<br>時刻 ＝ ${D.d} ＋ ${D.u} ＝ ${D.t} 秒，位置 ＝ 10 ＋ ${D.vc} × ${D.u} ＝ ${D.x} m。` },
+ { title:'誰開得比較快', btn:'確定', gen:()=>pSet('same'),
+  q:D=>`<p>這是你的車和另一輛機車的 x-t 圖。拖曳兩條分界線，把時間分成三段，再<b>點每一段</b>，標出那段時間誰開得比較快。</p>`,
+  how:'比較同一段時間裡兩條線的斜率：比較陡的比較快，互相平行就一樣快。',
+  sub:D=>D.N.slice(1).map((p,i)=>`第 ${D.N[i][0]}–${p[0]} 秒：你的車（${p[1]} − ${D.N[i][1]}）÷ ${p[0]-D.N[i][0]}`).join('<br>')+`<br>機車（${D.xs+D.vs*D.T} − ${D.xs}）÷ ${D.T}`,
+  begin(D){ this.c=t=>PG.at(D.N,t); this.o=t=>D.xs+D.vs*t; W.proLane=.32; W.light1=W.light2='green'; W.pro=null; W.proTop=g=>{ pOther(g,'scooter',D._o); pNames('機車'); }; W.proHud=()=>{ pStrip([{x:W.carX,col:PC.car},{x:D._o,col:PC.oth}]); pHud(W.hud); }; W.hud=''; W.face=1; W.rec=0; W.carX=this.c(0); D._o=this.o(0); pMid(W.carX,D._o); if(PRO.set===1) pLost('影像缺損，只剩 x-t 圖');
+    const S=this.S={b:[1,D.T-1],lab:[-1,-1,-1],used:false}; let drag=-1; const LO=[[0,this.o(0)],[D.T,this.o(D.T)]];
+    let tl=2, top=-99; for(let t=1.5;t<=D.T-1.5;t+=.5){ const c=this.c(t), o=this.o(t), k=Math.min(Math.abs(c-o),12)-(Math.min(Math.abs(t-D.a),Math.abs(t-D.b))<1?5:0)-(t<2.2||t>D.T-2.2?4:0)-(Math.min(c,o)<10?8:0)-(Math.max(c,o)>39?8:0); if(k>top){ top=k; tl=t; } }   // 線的名稱放在兩線分得最開的地方
+    const g=G.pro={t:null,done:false,down:p=>{ const A=g.A; const d=S.b.map(t=>Math.abs(A.TX(t)-p.x)), k=d[0]<=d[1]?0:1; if(d[k]<28){ drag=k; S.used=true; return true; } if(p.x<A.a.l||p.x>A.a.r||p.y<A.a.t-10||p.y>A.a.b+10) return false; const t=A.IT(p.x), z=t<S.b[0]?0:t<S.b[1]?1:2; S.lab[z]=(S.lab[z]+1)%3; proReady(!S.lab.includes(-1)); return 'tap'; },
+      move:p=>{ let t=Math.round(g.A.IT(p.x)); t=drag?Math.max(S.b[0]+1,Math.min(D.T-1,t)):Math.max(1,Math.min(S.b[1]-1,t)); if(t!==S.b[drag]){ S.b[drag]=t; SFX.tick(); proReady(!S.lab.includes(-1)); } },
+      draw:()=>{ const E=[0,...S.b,D.T], A=g.A=pAx(gx,GW,GH,AX_X(D.T,{bands:[0,1,2].map(i=>[E[i],E[i+1],S.lab[i]<0?'rgba(0,0,0,0)':WHOC[S.lab[i]]])})), Q=[[0,this.o(0)],[D.T,this.o(D.T)]]; pLine(gx,A,Q,PC.oth,4.5); pLine(gx,A,D.N,PC.car,4.5);
+        if(g.done){ for(const z of D.Z){ if(g.t!==null&&g.t<z) continue; const X=A.TX(z),Y=A.TY(this.o(z)); pDot(gx,X,Y,7,'#fff','#141a33',2.5); if(g.t!==null&&g.t<z+.9) pPulse(gx,X,Y,9); } }
+        S.b.forEach((t,i)=>{ const X=A.TX(t); gx.setLineDash([7,5]); gx.strokeStyle=PC.ink; gx.lineWidth=2.5; gx.beginPath(); gx.moveTo(X,A.a.t); gx.lineTo(X,A.a.b); gx.stroke(); gx.setLineDash([]); gx.fillStyle=g.lock?'#2c3560':PC.ink; pRR(gx,X-24,A.a.b+3,48,27,9); gx.fill(); gx.fillStyle=g.lock?PC.ink:'#5c3a08'; gx.font=PF(700,14.5); gx.textAlign='center'; gx.fillText(`${t} s`,X,A.a.b+22); gx.textAlign='left'; if(!g.lock&&!S.used) pPulse(gx,X,A.a.b+16,16); });
+        for(let i=0;i<3;i++){ const X0=A.TX(E[i]),X1=A.TX(E[i+1]),w=X1-X0,s=S.lab[i]<0?'點一下選擇':WHO[S.lab[i]]; gx.font=PF(700,14); const n=Math.max(1,Math.floor((w-6)/14)), L=[]; for(let k=0;k<s.length;k+=n) L.push(s.slice(k,k+n)); const bw=Math.max(...L.map(q=>gx.measureText(q).width))+14; gx.fillStyle='rgba(16,20,44,.74)'; pRR(gx,(X0+X1)/2-bw/2,A.a.t+4,bw,L.length*18+6,6); gx.fill(); gx.textAlign='center'; gx.fillStyle=S.lab[i]<0?'rgba(255,207,122,.95)':[PC.car2,PC.ink,PC.oth2][S.lab[i]]; L.forEach((q,k)=>gx.fillText(q,(X0+X1)/2,A.a.t+20+k*18)); gx.textAlign='left'; }
+        { const bx={l:A.a.l,r:A.a.r,t:A.a.t+30,b:A.a.b-2}, o=col=>({box:bx,s:13,col,gap:5,bg:'rgba(20,28,66,.86)'}); pFree(gx,A,'你的車',tl,this.c(tl),[D.N,LO],o(PC.car2)); pFree(gx,A,'機車',tl,this.o(tl),[D.N,LO],o(PC.oth2)); }
+        if(g.t!==null){ const X=A.TX(g.t); gx.strokeStyle='rgba(255,255,255,.75)'; gx.lineWidth=2; gx.beginPath(); gx.moveTo(X,A.a.t); gx.lineTo(X,A.a.b); gx.stroke(); pDot(gx,X,A.TY(this.c(g.t)),6,PC.car,'#fff'); pDot(gx,X,A.TY(this.o(g.t)),6,PC.oth,'#fff'); } }}; },
+  grade(D){ const S=this.S,E=[0,...S.b,D.T]; let n=0; for(let i=0;i<3;i++){ let ok=true; for(let t=E[i]+.5;t<E[i+1];t++){ const k=t<D.a?0:t<D.b?1:2; if(D.who[k]!==S.lab[i]) ok=false; } if(!ok) n++; } return n?{msg:`有 ${n} 段的說法和圖不合。`}:{ok:true}; },
+  run(D,cb){ const S=this.S; S.b=[D.a,D.b]; S.lab=D.who.slice(); G.pro.done=true; pLost(null); proPlay(D.T,1.5,t=>{ G.pro.t=t; W.rec=t; W.carX=this.c(t); D._o=this.o(t); pMid(W.carX,D._o); const k=t<D.a?0:t<D.b?1:2; W.hud=D.Z.includes(t)?`位置相同，但${D.who[k]?'機車':'你的車'}比較快`:D.who[k]===1?'速度相同，兩車的距離不變':D.who[k]===0?'你的車比較快':'機車比較快'; },()=>{ W.hud=''; G.pro.t=null; PRO.R=D; cb(); },false,D.Z); },
+  win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },
+  why:D=>`快慢看哪條線比較陡，平行的時候一樣快。第 ${D.Z[0]} 秒和第 ${D.Z[1]} 秒的交點只代表位置相同，不代表一樣快。`,
+  solve:D=>`用斜率算速度，機車一直是 ${sg(D.vs)} m/s。<br>${D.V.map((v,i)=>`第 ${D.N[i][0]}–${D.N[i+1][0]} 秒你的車 ${v?sg(v):0} m/s，${WHO[D.who[i]]}`).join('；<br>')}。<br>第 ${D.Z[0]}、${D.Z[1]} 秒的交點只代表位置相同，不是一樣快。` }] };
+// 第 3 關：只有 v-t 圖，自己畫出 x-t 圖。A 給起點；B 只知道停車那一刻的位置
+// 車子照 v-t 圖開（3D；不支援時用側視）。換方向時先讓車子迴轉，時刻暫停，和一般路線第 3 關相同
+function pDrive(D,at,done){ let t=0,seg=-1,over=false; const v0=D.G[0].v; W.carX=D.x0; W.face=v0<0?-1:1; follow(); if(V3.active){ V3.turnTo=W.face<0?Math.PI:0; V3.heading=V3.camYaw=V3.turnTo; V3.lane=W.face<0?-1.75:1.75; V3.turn=null; V3.turning=false; }
+  proRow('<button class="btn ghost" id="proSkip">跳過動畫</button>'); const fin=()=>{ if(over) return; over=true; tick=null; W.carX=PG.at(D.N,D.T); follow(); at(D.T); dirty=true; done(); }; pEl('proSkip').onclick=()=>{ SFX.tap(); fin(); };
+  tick=dt=>{ if(V3.active&&V3.turning&&!V3.turn&&V3.turnTo===(W.face<0?Math.PI:0)) V3.turning=false; if(V3.active&&V3.turning){ dirty=true; return; }
+    t=Math.min(D.T,t+dt*1.6); let k=D.G.findIndex(g=>t<g.t1); if(k<0) k=D.G.length-1; if(k!==seg){ seg=k; const v=D.G[k].v; if(v&&Math.sign(v)!==W.face){ t=D.G[k].t0; W.face=Math.sign(v); if(V3.active){ V3.turning=true; dirty=true; return; } } }
+    W.carX=PG.at(D.N,t); follow(); W.rec=t; at(t); dirty=true; if(t>=D.T) fin(); }; }
+function pVBars(c,B,D,t){ D.G.forEach((g,i)=>{ if(i){ pLine(c,B,[[g.t0,D.G[i-1].v],[g.t0,g.v]],'rgba(242,168,59,.45)',1.5,{dash:[3,4]}); } pLine(c,B,[[g.t0,g.v],[g.t1,g.v]],PC.car,5); }); if(t!==null&&t!==undefined){ const X=B.TX(t); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=2; c.beginPath(); c.moveTo(X,B.a.t); c.lineTo(X,B.a.b); c.stroke(); const g=D.G.find(q=>t<=q.t1)||D.G[3]; pDot(c,X,B.TY(g.v),6,'#fff',PC.car,3); } }
+// 上下平移後的 x-t 圖：v-t 圖完全相同
+const SH3=D=>[-20,-10,10,20].map(d=>D.N.map(p=>[p[0],p[1]+d])).filter(P=>P.every(p=>p[1]>=0&&p[1]<=60));
+const pItem3=kind=>({ title:kind==='A'?'由 v-t 圖畫出 x-t 圖':'起點不見了', gen:()=>pSet('vx',kind),
+  q:D=>kind==='A'?`<p>車子第 0 秒在 <b>${D.x0} m</b> 處。照上面的 v-t 圖，上下拖曳圓點，畫出車子的 x-t 圖。</p>`:`<p>這段紀錄連起點都不見了，只知道<b>第 ${D.tk} 秒時，車子停在 ${D.xk} m 處</b>。照上面的 v-t 圖，畫出整段 x-t 圖。</p>`,
+  how:'每段的位移 ＝ 速度 × 經過的時間。從已知的位置開始，往後的時刻就加上位移，往前推就減去位移。',
+  sub:D=>D.G.map((g,i)=>`第 ${g.t0}–${g.t1} 秒的位移 ＝ ${nn(g.v)} × ${g.t1-g.t0}`).join('<br>'),
+  begin(D){ const s0=kind==='A'?D.x0:30, E=this.E=pNodes({N:D.N.map(p=>[p[0],s0]),free:[kind==='A'?'':'y','y','y','y','y'],dt:1,dy:5,y0:0,y1:60,unit:'m',tip:'上下拖曳圓點'}); W.carX=kind==='A'?D.x0:D.xk; W.face=1; W.rec=kind==='A'?0:D.tk; follow(); if(PRO.set===1) pLost('影像與定位缺損，只剩車速紀錄');
+    const g=G.pro={t:null,done:false,down:E.down,move:E.move,draw:()=>{ const bd=D.G.slice(1).map(q=>q.t0), v=(c,A)=>{ c.save(); c.setLineDash([4,6]); c.strokeStyle='rgba(255,226,160,.28)'; c.lineWidth=1.2; for(const t of bd){ c.beginPath(); c.moveTo(A.TX(t),A.a.t); c.lineTo(A.TX(t),A.a.b); c.stroke(); } c.restore(); };
+      if(XT.on){ const B=pAx(xtx,XW,XH,AX_V(D.T,{pad:pTopPad(),bg:true})); v(xtx,B); pVBars(xtx,B,D,g.t); }
+      const A=pAx(gx,GW,GH,AX_X(D.T)); v(gx,A); if(kind==='B'&&g.done) for(const P of SH3(D)) pLine(gx,A,P,'rgba(244,239,228,.3)',2,{dash:[5,6]});
+      E.paint(gx,A,{lock:g.lock,done:g.done}); if(kind==='B'){ const X=A.TX(D.tk),Y=A.TY(D.xk); pDot(gx,X,Y,7,'#141a33',PC.ok,3); if(E.cur<0||g.done) pFree(gx,A,`已知：第 ${D.tk} 秒在 ${D.xk} m`,D.tk,D.xk,[E.N].concat(g.done?SH3(D):[]),{s:13,col:'#bfe8cf'}); }
+      if(g.t!==null){ const X=A.TX(g.t); gx.strokeStyle='rgba(255,255,255,.35)'; gx.lineWidth=2; gx.beginPath(); gx.moveTo(X,A.a.t); gx.lineTo(X,A.a.b); gx.stroke(); pLine(gx,A,pCut(D.N,g.t),PC.car2,6); pDot(gx,X,A.TY(PG.at(D.N,g.t)),8,'#fff',PC.car,3); } }}; },
+  grade(D){ const N=this.E.N, n=D.G.filter((g,i)=>!pEq((N[i+1][1]-N[i][1])/(g.t1-g.t0),g.v)).length, x=kind==='B'?PG.at(N,D.tk):0, miss=kind==='B'&&!pEq(x,D.xk); if(!n&&!miss) return {ok:true}; return {msg:n?`有 ${n} 段和 v-t 圖對不起來。`:`四段都和 v-t 圖相符，但第 ${D.tk} 秒時你的圖在 ${nn(Math.round(x*10)/10)} m，不是 ${D.xk} m。`}; },
+  run(D,cb){ const g=G.pro; this.E.N=D.N.map(p=>p.slice()); this.E.cur=-1; g.done=true; pLost(null); pDrive(D,t=>{ g.t=t; },()=>{ if(kind==='B') PRO.R=D; cb(); }); },
+  win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },
+  why:D=>kind==='A'?`每段的位移 ＝ 速度 × 時間，從 ${D.x0} m 開始累加，各轉折點依序是 ${D.N.slice(1).map(p=>p[1]).join('、')} m。速度是 0 的時候，位置停在原處，不是回到 0。`:`v-t 圖只能算出每段的位移。把整條 x-t 圖往上或往下平移${SH3(D).length?'（淡色虛線）':''}，v-t 圖都不會變。所以還要有一個已知的位置，才知道車子在哪一條線上。`,
+  solve:D=>`每段的位移 ＝ 速度 × 經過的時間：<br>${D.G.map((g,i)=>`第 ${g.t0}–${g.t1} 秒：${nn(g.v)} × ${g.t1-g.t0} ＝ ${g.v?sg(g.v*(g.t1-g.t0)):0} m`).join('<br>')}<br>${kind==='A'?`從 ${D.x0} m 開始累加，各轉折點依序是 ${D.N.slice(1).map(p=>p[1]).join('、')} m。`:`第 ${D.tk} 秒在 ${D.xk} m，往前推回起點是 ${D.x0} m，再往後累加，依序是 ${D.N.slice(1).map(p=>p[1]).join('、')} m。`}` });
+PLV[3]={ three:true, story:`<b>紀錄 3｜${pTime(3)} 敬業三路</b>　影像和定位都壞了，只剩下車速紀錄。`,
+ steps:['上面是<b class="k">v-t 圖</b>，下面是空白的<b class="k">x-t 圖</b>，兩張圖的時間對齊。','上下拖曳圓點，畫出車子每個時刻的位置。'], note:'換段時速度瞬間改變（含前進直接變往回）是理想化。負的速度是迴轉後往回開，不是倒車。', items:[pItem3('A'),pItem3('B')] };
+
+// 第 4 關：v-t 圖有正有負。離起點最遠的時刻、位移與路徑長、平均速度與平均速率
+const pX4=(D,t)=>{ let x=D.x0; const N=D.N; for(let i=1;i<N.length;i++){ const [a,u]=N[i-1],[b,v]=N[i]; if(t<=a) break; const e=Math.min(t,b), w=u+(v-u)*(e-a)/(b-a); x+=(u+w)/2*(e-a); } return x; };
+const pTrap=(p,q,h)=>p?`（${p} ＋ ${q}）× ${h} ÷ 2`:` ${q} × ${h} ÷ 2`;   // 接在「＝」後面
+function p4Setup(D,o){ proSplit(false); if(XT.on) xtShow(false); W.pro=W.proTop=null; W.proHud=()=>pHud(W.hud); W.hud=''; W.carX=D.x0; W.face=1; W.rec=0; follow(); if(PRO.set===1) pLost('影像缺損，只剩車速紀錄');
+  const g=G.pro=Object.assign({t:null,fill:0,lab:false,done:false,draw:()=>{ const A=g.A=pAx(gx,GW,GH,AX_V(D.T)); if(g.fill) pArea(gx,A,D.N,0,g.fill,AR_P,AR_N); pLine(gx,A,D.N,PC.car,4.5);
+    if(g.lab){ const lb=(t,v,s)=>pTag(gx,s,A.TX(t),A.TY(v),{mid:true,s:15,dy:-13,box:A.a,bg:'rgba(16,20,44,.72)'}); lb((D.a*.6+D.a+D.b+D.c1*.4)/2,D.V1*.45,`${D.P} m`); lb(D.tz+D.c2*.55+(D.d+D.e*.4)/2,-D.V2*.45,`${D.M} m`); }
+    if(g.mark) g.mark(A); if(g.t!==null){ const X=A.TX(g.t); gx.strokeStyle='rgba(255,255,255,.8)'; gx.lineWidth=2; gx.beginPath(); gx.moveTo(X,A.a.t); gx.lineTo(X,A.a.b); gx.stroke(); pDot(gx,X,A.TY(PG.at(D.N,g.t)),6,'#fff',PC.car,3); }
+    if(XT.on){ const B=pAx(xtx,XW,XH,AX_X(D.T,{pad:pTopPad(),bg:true})), t=g.t===null?D.T:g.t, P=[]; for(let q=0;q<=t+1e-9;q+=.1) P.push([q,pX4(D,q)]); P.push([t,pX4(D,t)]); xtx.save(); xtx.setLineDash([4,6]); xtx.strokeStyle='rgba(255,226,160,.5)'; xtx.lineWidth=1.3; xtx.beginPath(); xtx.moveTo(B.a.l,B.TY(D.x0)); xtx.lineTo(B.a.r,B.TY(D.x0)); xtx.stroke(); xtx.restore(); pLine(xtx,B,P,PC.car,5); if(t>=D.tz){ const X=B.TX(D.tz),Y=B.TY(D.x0+D.P); pDot(xtx,X,Y,6,'#fff',PC.car,3); pFree(xtx,B,`第 ${D.tz} 秒離起點最遠`,D.tz,D.x0+D.P,[P],{s:13,up:26}); } } }},o||{}); return g; }
+const P4GEN=()=>pSet('far');
+PLV[4]={ story:`<b>紀錄 4｜${pTime(4)} 敬業三路</b>　前往貓空之前，車子往前開，又迴轉開回來。只剩車速紀錄。`,
+ steps:['這次的速度會<b class="k">慢慢改變</b>，也有正有負。','只看 v-t 圖，推出位移、路徑長、平均速度和平均速率。'], note:'往前開的方向為正。迴轉花的時間和往旁邊的移動忽略不計，是理想化。',
+ items:[{ title:'什麼時候離起點最遠', btn:'確定', gen:P4GEN, q:()=>`<p><b>車子在什麼時刻離起點最遠？</b>把圖上的時間線拖到那個時刻。</p>`,
+  how:'這輛車先往前開。速度還是正的，離起點就越來越遠；速度變成負的，才開始往回開。', sub:()=>'找出 v-t 圖的線穿過橫軸（速度是 0）的時刻。',
+  begin(D){ const S=this.S={t:0,used:false}, g=p4Setup(D,{down:p=>{ const A=g.A; if(p.x<A.a.l-24||p.x>A.a.r+24) return false; S.used=true; g.move(p); return true; },move:p=>{ const t=Math.max(0,Math.min(D.T,Math.round(g.A.IT(p.x)*2)/2)); if(t!==S.t){ S.t=t; SFX.tick(); } if(S.t>0) proReady(true); },
+    mark:A=>{ const X=A.TX(S.t), v=PG.at(D.N,S.t); gx.strokeStyle='rgba(255,207,122,.18)'; gx.lineWidth=14; gx.beginPath(); gx.moveTo(X,A.a.t); gx.lineTo(X,A.a.b); gx.stroke(); gx.strokeStyle=PC.ink; gx.lineWidth=2.5; gx.beginPath(); gx.moveTo(X,A.a.t); gx.lineTo(X,A.a.b); gx.stroke(); pDot(gx,X,A.TY(v),7,'#fff',PC.car,3); if(!S.used) pPulse(gx,X,A.TY(0),12); pTag(gx,S.used?`第 ${S.t} 秒`:'左右拖曳時間線',X,A.a.t+4,{s:15,dy:0,box:A.a,col:S.used?PC.ink:PC.car2}); }}); },
+  grade(D){ const t=this.S.t; return t===D.tz?{ok:true}:{msg:t<D.tz?`第 ${t} 秒之後，車子還在繼續遠離起點。`:`第 ${t} 秒之前，車子就已經開始往回開了。`}; },
+  say:'驗證通過，正在標出往前和往回的部分。', show(D,cb){ this.S.t=D.tz; this.S.used=true; proPlay(D.T,7,t=>{ G.pro.fill=t; },cb,true); }, win(D,cb){ this.show(D,cb); }, lose(D,cb){ this.show(D,cb); },
+  why:D=>`第 ${D.tz} 秒以前速度是正的，車子一直遠離起點；之後速度變成負的，開始往回${D.D<0?`；後來雖然開過起點，也只到起點後方 ${-D.D} m，沒有更遠`:''}。離起點最遠的是速度由正變負的那一刻，不是速度最大的時候。`,
+  solve:D=>`第 0 到 ${D.tz} 秒之間，速度都是正的，車子一直往前，離起點越來越遠。<br>第 ${D.tz} 秒時，線穿過橫軸，速度是 0；之後速度是負的，車子迴轉往回開。<br>${D.D<0?`最後開過起點，停在起點後方 ${-D.D} m，比第 ${D.tz} 秒的 ${D.P} m 近。<br>`:''}所以第 ${D.tz} 秒離起點最遠。` },
+ { title:'位移和路徑長', btn:'確定', share:true, gen:P4GEN, F:[{name:'位移',unit:'m'},{name:'路徑長',unit:'m',ns:1}], q(D){ return `<p>從 v-t 圖算出這 ${D.T} 秒的<b>位移</b>和<b>路徑長</b>。</p>${pPad(this.F)}`; },
+  how:'橫軸上方和下方的面積分開算。位移要分正負再相加，路徑長全部當成正的相加。',
+  sub:D=>`上方的面積 ＝${pTrap(D.b,D.tz,D.V1)}<br>下方的面積 ＝${pTrap(D.d,D.T-D.tz,D.V2)}`,
+  begin(D){ p4Setup(D); this.pad=pPadWire(this.F); }, grade(D){ const v=this.pad.val(), n=[pEq(v[0],D.D),pEq(v[1],D.L)].filter(x=>!x).length; return n?{msg:`有 ${n} 個答案不對。`}:{ok:true}; }, retry(){ this.pad.again(); },
+  say:'驗證通過，正在標出線下面積。', show(D,cb){ proPlay(D.T,7,t=>{ G.pro.fill=t; },()=>{ G.pro.lab=true; cb(); },true); }, win(D,cb){ this.show(D,cb); }, lose(D,cb){ this.show(D,cb); },
+  why:D=>`橫軸上方的面積代表往前 ${D.P} m，下方代表往回 ${D.M} m。位移 ＝ ${D.P} − ${D.M} ＝ ${sg(D.D)} m，路徑長 ＝ ${D.P} ＋ ${D.M} ＝ ${D.L} m。`,
+  solve:D=>`橫軸上方的面積 ＝${pTrap(D.b,D.tz,D.V1)} ＝ ${D.P} m，是往前開的距離。<br>橫軸下方的面積 ＝${pTrap(D.d,D.T-D.tz,D.V2)} ＝ ${D.M} m，是往回開的距離。<br>位移 ＝ ${D.P} − ${D.M} ＝ ${sg(D.D)} m。<br>路徑長 ＝ ${D.P} ＋ ${D.M} ＝ ${D.L} m。` },
+ { title:'平均速度和平均速率', btn:'確定', share:true, gen:P4GEN, F:[{name:'平均速度',unit:'m/s'},{name:'平均速率',unit:'m/s',ns:1}], q(D){ return `<p>這 ${D.T} 秒的<b>平均速度</b>和<b>平均速率</b>各是多少？</p>${pPad(this.F)}`; },
+  how:'平均速度 ＝ 位移 ÷ 經過的時間；平均速率 ＝ 路徑長 ÷ 經過的時間。', sub:D=>`平均速度 ＝（${D.P} − ${D.M}）÷ ${D.T}<br>平均速率 ＝（${D.P} ＋ ${D.M}）÷ ${D.T}`,
+  begin(D){ const g=p4Setup(D); g.fill=D.T; g.lab=true; this.pad=pPadWire(this.F); }, grade(D){ const v=this.pad.val(), n=[pEq(v[0],D.vv),pEq(v[1],D.vr)].filter(x=>!x).length; return n?{msg:`有 ${n} 個答案不對。`}:{ok:true}; }, retry(){ this.pad.again(); },
+  run(D,cb){ const g=G.pro; g.lab=false; g.fill=0; g.t=0; pLost(null); proSplit(true); xtShow(true); proPlay(D.T,1.5,t=>{ g.t=t; g.fill=t; W.rec=t; W.carX=pX4(D,t); W.face=t>D.tz+1e-6?-1:1; W.cam=Math.max(0,Math.min(60,W.carX)); W.hud=t<D.tz?'速度是正的，往前開':t===D.tz?'速度是 0，離起點最遠':'速度是負的，往回開'; },()=>{ W.hud=''; g.lab=true; g.t=null; PRO.R=D; cb(); },false,[D.tz]); },
+  win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },
+  why:D=>`平均速度 ＝ 位移 ÷ 時間 ＝ ${nn(D.D)} ÷ ${D.T} ＝ ${sg(D.vv)} m/s；平均速率 ＝ 路徑長 ÷ 時間 ＝ ${D.L} ÷ ${D.T} ＝ ${D.vr} m/s。車子有往回開，兩個的大小就不一樣。`,
+  solve:D=>`平均速度 ＝ 位移 ÷ 經過的時間 ＝ ${nn(D.D)} ÷ ${D.T} ＝ ${sg(D.vv)} m/s，方向和位移相同。<br>平均速率 ＝ 路徑長 ÷ 經過的時間 ＝ ${D.L} ÷ ${D.T} ＝ ${D.vr} m/s，沒有方向。` }] };
+
+// 第 5 關：紅燈煞停。反應時間內車速不變（長方形面積），煞車時等加速度（三角形面積）
+const P5GEN=()=>pSet('brake'), pS5=(v,r,a,t)=>{ if(t<=r) return v*t; const q=Math.min(t-r,v/a); return v*r+v*q-a*q*q/2; }, R1=x=>Math.round(x*10)/10;
+const p5Pos=k=>k>0?`超過停止線 ${k} m`:k<0?`停在停止線前 ${-k} m`:'剛好停在停止線';
+const p5Data=(D,r)=>`<p class="pro-data"><span>車速 <b>${D.v} m/s</b></span>${r?`<span>反應時間 <b>${D.r} 秒</b></span>`:''}<span>加速度 <b>${sg(-D.a)} m/s²</b></span><span>車頭到停止線 <b>${D.d0} m</b></span></p>`;
+function p5Setup(D,o){ const front=STOP2-D.d0; W.oneLight=true; W.light1='green'; W.light2='red'; W.face=1; W.rec=0; W.hud=''; W.proDrag=null; W.pro=null; W.proTop=g=>{ const X=wx2s(W.carX+2.1,g), y=g.carB-g.S*1.05; sx.strokeStyle=PC.car2; sx.lineWidth=2; sx.beginPath(); sx.moveTo(X,y); sx.lineTo(X,g.carB); sx.stroke(); pTag(sx,'車頭',X-6,y,{s:13,dy:-14,col:PC.car2}); }; W.carX=front-2.1; follow(); if(PRO.set===1) pLost('看到紅燈後，影像中斷',true);
+  W.proHud=g=>{ pStrip([{x:W.carX+2.1,col:PC.car},{x:STOP2,col:'#ff5a4a'}]); if(W.flag) W.flag(g); pHud(W.hud); };
+  const N=[[0,D.v],[D.r,D.v],[D.r+D.tb,0]]; const g=G.pro=Object.assign({t:null,N,line:true,parts:false,num:false,draw:()=>{ const A=g.A=pAx(gx,GW,GH,AX_V(9,{y0:0,y1:14,ys:2,ym:1,sign:false})), Q=g.N; if(g.parts){ const u=Math.min(1,(performance.now()-(g.born||0))/700); if(u<1) dirty=true; gx.globalAlpha=u; gx.fillStyle='rgba(90,169,240,.32)'; gx.fillRect(A.TX(0),A.TY(Q[0][1]),A.TX(Q[1][0])-A.TX(0),A.TY(0)-A.TY(Q[0][1])); gx.fillStyle=AR_P; gx.beginPath(); gx.moveTo(A.TX(Q[1][0]),A.TY(0)); gx.lineTo(A.TX(Q[1][0]),A.TY(Q[1][1])); gx.lineTo(A.TX(Q[2][0]),A.TY(0)); gx.closePath(); gx.fill(); gx.globalAlpha=1; }
+    if(g.line) pLine(gx,A,Q,PC.car,5); if(g.parts){ const X1=A.TX(Q[1][0]); const rn=R1(Q[1][0]*D.v); pTag(gx,g.num?`反應 ${rn} m`:'反應',(A.TX(0)+X1)/2,A.TY(Q[0][1]),{mid:true,s:14,dy:-32,box:A.a,col:'#b5dafc'}); pTag(gx,g.num?`煞車 ${D.B} m`:'煞車',X1+(A.TX(Q[2][0])-X1)*.36,A.TY(D.v*.3),{mid:true,s:14,dy:-13,box:A.a,bg:'rgba(16,20,44,.7)'}); }
+    if(g.extra) g.extra(A); if(g.t!==null){ const X=A.TX(g.t); gx.strokeStyle='rgba(255,255,255,.8)'; gx.lineWidth=2; gx.beginPath(); gx.moveTo(X,A.a.t); gx.lineTo(X,A.a.b); gx.stroke(); pDot(gx,X,A.TY(PG.at(Q,g.t)),6,'#fff',PC.car,3); } }},o||{}); return g; }
+// 重現煞停：r 秒反應後煞車
+function p5Run(D,r,speed,cb){ const g=G.pro, T=r+D.tb, k=R1(D.v*r+D.B-D.d0), x0=STOP2-D.d0-2.1; g.N=[[0,D.v],[r,D.v],[T,0]]; proPlay(T,speed,t=>{ g.t=t; W.rec=t; W.carX=x0+pS5(D.v,r,D.a,t); follow(); W.hud=t<r-1e-6?'反應中，還沒踩下煞車':t<T-1e-6?'煞車中':'車頭'+p5Pos(k); },()=>{ g.t=null; g.num=true; cb(); }); }
+PLV[5]={ story:`<b>紀錄 5｜${pTime(5)} 信義路五段</b>　前方亮起紅燈，影像在這一刻中斷。車子有沒有停在停止線前？`,
+ steps:['看到紅燈後，要先經過一段<b class="k">反應時間</b>才會踩下煞車，這段時間車速視為不變。','畫出 v-t 圖，用<b class="k">線下面積</b>判斷車頭停在哪裡。'], note:'數字為示意。實際的反應時間和煞車距離，會隨駕駛的狀況、車子和路面改變。',
+ items:[{ title:'畫出煞停的 v-t 圖', gen:P5GEN, q:D=>`${p5Data(D,true)}<p>反應時間內車速不變，接著煞車直到停下。<b>拖曳兩個圓點，畫出從看到紅燈到停下的 v-t 圖。</b></p>`,
+  how:'反應時間內速度不變，線是水平的。煞車時，加速度的大小就是每秒減少的速度。', sub:D=>`煞車的時間 ＝ ${D.v} ÷ ${D.a}<br>停下的時刻 ＝ ${D.r} ＋ 煞車的時間`,
+  begin(D){ const h=Math.round(D.v/2), E=this.E=pNodes({N:[[0,D.v],[3,h],[8,h]],free:['','xy','xy'],dt:.5,dy:1,y0:0,y1:14,unit:'m/s',tip:'按住圓點拖曳'}); const g=p5Setup(D,{line:false,down:E.down,move:E.move,extra:A=>{ E.paint(gx,A,{lock:g.lock,done:g.done}); }});
+    if(PRO.set===1){ const c1=W.cam, c0=49, hud=W.proHud; let u=0, cut=false; scene.classList.remove('lost','weak'); W.proHud=()=>pHud('前方路口亮起紅燈'); W.cam=c0;   // 先看清楚紅燈，影像才中斷，鏡頭再移回車子
+      tick=dt=>{ u+=dt; if(u>=2.2&&!cut){ cut=true; W.proHud=hud; pLost('看到紅燈後，影像中斷',true); } const k=Math.max(0,Math.min(1,(u-2.9)/1.5)); W.cam=c0+(c1-c0)*easeIO(k); dirty=true; if(k>=1) tick=null; }; } },
+  grade(D){ const N=this.E.N, n=[pEq(N[1][0],D.r)&&pEq(N[1][1],D.v),pEq(N[2][0],D.r+D.tb)&&pEq(N[2][1],0)].filter(x=>!x).length; return n?{msg:`有 ${n} 個圓點的位置不對。`}:{ok:true}; },
+  say:'驗證通過，正在標出反應和煞車兩個階段。', show(D,cb){ const g=G.pro; this.E.N=g.N.map(p=>p.slice()); this.E.cur=-1; g.done=true; g.parts=true; g.born=performance.now(); g.line=true; g.extra=null; setTimeout(cb,700); }, win(D,cb){ this.show(D,cb); }, lose(D,cb){ this.show(D,cb); },
+  why:D=>`反應的 ${D.r} 秒車速不變，線是水平的。煞車時速度每秒減少 ${D.a} m/s，${D.v} ÷ ${D.a} ＝ ${D.tb} 秒降到 0，所以第 ${D.r+D.tb} 秒停下。`,
+  solve:D=>`第 0 到 ${D.r} 秒還沒踩煞車，速度維持 ${D.v} m/s，第一個圓點在（${D.r} s，${D.v} m/s）。<br>煞車時速度每秒減少 ${D.a} m/s，${D.v} ÷ ${D.a} ＝ ${D.tb} 秒後變成 0。<br>${D.r} ＋ ${D.tb} ＝ ${D.r+D.tb}，第二個圓點在（${D.r+D.tb} s，0）。` },
+ { title:'車頭會停在哪裡', btn:'確定', share:true, gen:P5GEN, q:D=>`${p5Data(D,true)}<p><b>車頭最後會停在哪裡？</b>把路上的旗子拖到你預測的位置。</p>`,
+  how:'前進的距離 ＝ v-t 圖線下面積：反應是長方形，煞車是三角形。加起來再和停止線的距離比較。', sub:D=>`${D.v} × ${D.r} ＋ ${D.tb} × ${D.v} ÷ 2，再和 ${D.d0} m 比較`,
+  begin(D){ const g=p5Setup(D); g.parts=true; const S=this.S={k:-8,used:false}; W.flag=q=>{ const X=wx2s(STOP2+S.k,q), Y=q.asph+q.Hr*.06, top=Math.max(SH*.30,112); sx.fillStyle='#fff6e0'; sx.fillRect(X-2,top,4,Y-top); sx.fillStyle='#e4483a'; sx.beginPath(); sx.moveTo(X+2,top); sx.lineTo(X+46,top+13); sx.lineTo(X+2,top+27); sx.closePath(); sx.fill(); sx.strokeStyle='rgba(255,246,224,.9)'; sx.setLineDash([6,5]); sx.lineWidth=2; sx.beginPath(); sx.moveTo(X,Y); sx.lineTo(X,q.H-8); sx.stroke(); sx.setLineDash([]); if(!S.used) pPulse(sx,X,top+14,16); if(!S.mute) pTag(sx,S.used?`預測車頭${p5Pos(S.k)}`:'拖曳旗子',X,top,{mid:true,s:15,dy:-34,box:{l:8,r:SW-8,t:58,b:SH},col:S.used?PC.ink:PC.car2}); };
+    let u=0; const c0=W.cam, c1=50; tick=dt=>{ u=Math.min(1,u+dt/1.3); W.cam=c0+(c1-c0)*easeIO(u); dirty=true; if(u>=1) tick=null; };
+    W.proDrag={down:p=>{ if(p.y<34) return false; tick=null; W.cam=c1; S.used=true; W.proDrag.move(p); return true; },move:p=>{ const q=geo(), k=Math.max(-10,Math.min(7,Math.round((p.x-SW/2)/q.S+W.cam-STOP2))); if(k!==S.k){ S.k=k; SFX.tick(); } proReady(true); }}; },
+  grade(D){ return this.S.k===D.k?{ok:true}:{msg:`照這個答案，車子從看到紅燈起一共前進 ${D.d0+this.S.k} m，和 v-t 圖不合。`}; },
+  run(D,cb){ pLost(null); this.S.mute=true; p5Run(D,D.r,1.1,cb); }, win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },   // 旗子留在學生預測的位置，和實際停車處對照
+  why:D=>`反應時前進 ${D.v} × ${D.r} ＝ ${D.R} m，煞車再前進 ${D.B} m，一共 ${D.S} m。車頭原本離停止線 ${D.d0} m，所以${p5Pos(D.k)}。`,
+  solve:D=>`反應距離是長方形面積：${D.v} × ${D.r} ＝ ${D.R} m。<br>煞車距離是三角形面積：${D.tb} × ${D.v} ÷ 2 ＝ ${D.B} m。<br>一共前進 ${D.R} ＋ ${D.B} ＝ ${D.S} m。車頭原本離停止線 ${D.d0} m，所以${p5Pos(D.k)}。` },
+ { title:'最多可以慢幾秒', btn:'確定', share:true, gen:P5GEN, F:[{name:'最長的反應時間',unit:'秒',ns:1}], q(D){ return `${p5Data(D,false)}<p><b>反應時間最長是幾秒，車頭才不會超過停止線？</b></p>${pPad(this.F)}`; },
+  how:'停止線的距離先扣掉煞車距離，剩下的才是反應時可以前進的距離。', sub:D=>`煞車距離 ＝ ${D.tb} × ${D.v} ÷ 2<br>反應時間 ＝（${D.d0} − 煞車距離）÷ ${D.v}`,
+  begin(D){ W.flag=null; const g=p5Setup(D); g.line=false; this.pad=pPadWire(this.F); g.extra=A=>{ pTag(gx,'反應時間由你來算',A.TX(4.5),A.TY(7),{mid:true,s:15,box:A.a,col:PC.car2}); }; },
+  grade(D){ const r=this.pad.val()[0]; if(pEq(r,D.m)) return {ok:true}; if(r<0||r>4) return {msg:'不對，再想一次。'}; const k=R1(D.v*r+D.B-D.d0); return {r,k,msg:k===0?'很接近了，請再算仔細一點。':k>0?`反應 ${r} 秒時，車頭會超過停止線 ${k} m。`:`反應 ${r} 秒時，車頭停在停止線前 ${-k} m，還可以再慢一點。`}; },
+  bad(D,r,cb){ if(r.k!==undefined){ W.carX=Math.min(62,STOP2+r.k-2.1); W.rec=r.r+D.tb; follow(); } cb(); }, retry(){ this.pad.again(); },
+  run(D,cb){ const g=G.pro; pLost(null); g.extra=null; g.line=true; g.parts=true; g.born=performance.now(); g.num=false; p5Run(D,D.m,1.3,cb); }, win(D,cb){ this.run(D,cb); }, lose(D,cb){ this.run(D,cb); },
+  why:D=>`煞車就要 ${D.B} m，反應時最多只能前進 ${D.d0} − ${D.B} ＝ ${D.d0-D.B} m，${D.d0-D.B} ÷ ${D.v} ＝ ${D.m} 秒。只要再慢一點，車頭就會超過停止線。`,
+  solve:D=>`煞車距離 ＝ ${D.tb} × ${D.v} ÷ 2 ＝ ${D.B} m，和反應時間無關。<br>留給反應的距離只有 ${D.d0} − ${D.B} ＝ ${D.d0-D.B} m。<br>反應時車速是 ${D.v} m/s，${D.d0-D.B} ÷ ${D.v} ＝ ${D.m} 秒。` },
+ { title:'車速變成 2 倍', btn:'確定', share:true, gen:P5GEN, F:[{name:'煞車距離',unit:'m',ns:1}], q(D){ return `<p>車速 ${D.v} m/s 時，煞車距離是 ${D.B} m。如果車速變成 ${2*D.v} m/s，加速度一樣是 ${sg(-D.a)} m/s²，<b>從踩下煞車到停下，車子會前進幾公尺？</b></p>${pPad(this.F)}`; },
+  how:'先算煞車的時間（速度 ÷ 加速度的大小），再算三角形面積。', sub:D=>`煞車的時間 ＝ ${2*D.v} ÷ ${D.a}<br>煞車距離 ＝ 煞車的時間 × ${2*D.v} ÷ 2`,
+  begin(D){ W.flag=null; p5Setup(D); W.hud=''; this.pad=pPadWire(this.F); if(PRO.set===1) pLost(null); const T=2*D.tb+1, S=this.S={born:0}; const lb=(A,t,v,s,al)=>{ gx.globalAlpha=al; pTag(gx,s,A.TX(t),A.TY(v),{mid:true,s:14,dy:-13,bg:'rgba(16,20,44,.72)',box:A.a}); gx.globalAlpha=1; };
+    G.pro={draw:()=>{ const A=pAx(gx,GW,GH,AX_V(T,{y0:0,y1:24,ys:4,ym:2,sign:false})), tri=(P,col)=>{ gx.fillStyle=col; gx.beginPath(); P.forEach((p,i)=>i?gx.lineTo(A.TX(p[0]),A.TY(p[1])):gx.moveTo(A.TX(p[0]),A.TY(p[1]))); gx.closePath(); gx.fill(); }, b=D.tb, v=D.v, u=S.born?Math.min(1,(performance.now()-S.born)/1600):0; if(S.born&&u<1) dirty=true;
+      tri([[0,0],[0,v],[b,0]],AR_P); if(u){ const q=k=>Math.max(0,Math.min(1,u*3-k)); gx.globalAlpha=q(0); tri([[0,v],[b,v],[b,0]],'rgba(90,169,240,.34)'); gx.globalAlpha=q(1); tri([[0,v],[0,2*v],[b,v]],AR_P); gx.globalAlpha=q(2); tri([[b,0],[b,v],[2*b,0]],AR_P); gx.globalAlpha=1; pLine(gx,A,[[0,2*v],[2*b*Math.min(1,u*1.4),2*v*(1-Math.min(1,u*1.4))]],PC.car,5); if(u>=1){ lb(A,b*.36,v*1.3,`${D.B} m`,1); lb(A,b*.66,v*.7,`${D.B} m`,1); lb(A,b*1.36,v*.3,`${D.B} m`,1); } }
+      pLine(gx,A,[[0,v],[b,0]],u?'rgba(255,243,214,.75)':PC.car,u?2.5:5,u?{dash:[6,5]}:{}); lb(A,b*.36,v*.3,`${D.B} m`,1); }}; },
+  grade(D){ const x=this.pad.val()[0]; return pEq(x,4*D.B)?{ok:true}:{msg:x>0&&Math.abs(x/D.B-4)>.1?`照這個答案，煞車距離是原來的 ${R1(x/D.B)} 倍，和 v-t 圖不合。`:x>0?'很接近了，請再算仔細一點。':'不對，再想一次。'}; }, retry(){ this.pad.again(); },
+  say:'驗證通過，正在比較兩個線下面積。', show(D,cb){ this.S.born=performance.now(); PRO.R=D; dirty=true; setTimeout(cb,1700); }, win(D,cb){ this.show(D,cb); }, lose(D,cb){ this.show(D,cb); },
+  why:D=>`煞車的時間和速度都變成 2 倍，三角形面積就變成 4 倍：${2*D.tb} × ${2*D.v} ÷ 2 ＝ ${4*D.B} m，剛好是 4 個 ${D.B} m。`,
+  solve:D=>`煞車的時間 ＝ ${2*D.v} ÷ ${D.a} ＝ ${2*D.tb} 秒，是原來的 2 倍。<br>煞車距離 ＝ ${2*D.tb} × ${2*D.v} ÷ 2 ＝ ${4*D.B} m。<br>底和高都變成 2 倍，面積變成 4 倍，不是 2 倍。` }] };
+/* ---------- 行程紀錄（高手路線的收集品）---------- */
+// 每張：自己解開的圖＋這關的重點＋一則查證過的生活資料（來源寫在卡片上）
+const PREC={
+ 1:{t:'由線索推出的 x-t 圖', key:'前進和往回的總長，相加是路徑長，相減是位移。兩個一起用，就能推出車子在哪裡迴轉。',
+    life:'國道計程收費，是依車子每天累計的行駛里程計算。看的是路徑長，不是位移。', src:'高速公路局《國道計程收費之通行費率說明》'},   // https://www.freeway.gov.tw/Publish.aspx?cnid=195&p=4882
+ 2:{t:'兩輛車的 x-t 圖', key:'交點代表同一時刻在同一個位置。誰比較快，要看哪條線比較陡。',
+    life:'火車的「運行圖」就像 x-t 圖：橫軸是時間，縱軸是車站的位置。方向相反的兩條線交叉，就是兩班車會車。', src:'台灣鐵路運行圖 tradiagram.com'},   // https://tradiagram.com/about-diagram.html
+ 3:{t:'由 v-t 圖畫出的 x-t 圖', key:'v-t 圖只能算出每段的位移。要畫出 x-t 圖，還需要知道某個時刻的位置。',
+    life:'大型車上的行車紀錄器會連續記錄行駛速率、行車距離和時間，事後可以查出車子每個時刻有多快。', src:'車輛安全審驗中心'},   // https://www.ttsb.gov.tw/media/5774/…行車紀錄器法規概述.pdf
+ 4:{t:'有正有負的 v-t 圖', key:'橫軸上方的面積減掉下方的面積是位移，全部加起來是路徑長。',
+    life:'搭貓空纜車來回一趟，路徑長約 8.06 公里，位移卻是 0。單程以 25 分鐘估算，平均速率約 2.7 m/s，平均速度是 0。', src:'臺北旅遊網（全長約 4.03 公里、單程約 20～30 分鐘）'},   // https://www.travel.taipei/en/attraction/details/714
+ 5:{t:'紅燈煞停的 v-t 圖', key:'停車距離 ＝ 反應距離 ＋ 煞車距離。加速度相同時，車速變 2 倍，煞車距離會變 4 倍。',
+    life:'時速 40 公里的車，反應距離約 17.8 m，煞車距離約 8.4 m，合計約 26 m 才停得下來（反應時間以 1.6 秒計算）。', src:'公路總局《駕駛人手冊》'}   // https://bulletin.dyu.edu.tw/file/F1040/98837.pdf 第 64–65 頁
+};
+// 紀錄上的小圖。big＝有座標數字
+function pMini(c,x,y,w,h,n,D,big){ c.save(); c.translate(x,y); const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#1f2850'); g.addColorStop(1,'#1a2245'); c.fillStyle=g; pRR(c,0,0,w,h,big?10:6); c.fill(); pRR(c,0,0,w,h,big?10:6); c.clip(); if(!D){ c.restore(); return; }
+  const isV=n>=4, T=n===5?9:D.T, y0=n===4?-10:0, y1=n===4?10:n===5?14:60, a=big?{l:46,r:w-14,t:40,b:h-32}:{l:8,r:w-8,t:8,b:h-8}, TX=t=>a.l+(a.r-a.l)*t/T, TY=v=>a.b-(a.b-a.t)*(v-y0)/(y1-y0), A={a,TX,TY,T}, ys=isV?(n===5?2:2):10;
+  c.lineWidth=1; for(let v=y0;v<=y1;v+=big?ys:(y1-y0)/4){ c.strokeStyle='rgba(244,239,228,.12)'; c.beginPath(); c.moveTo(a.l,TY(v)); c.lineTo(a.r,TY(v)); c.stroke(); if(big&&(!isV||v%4===0)){ c.font=PF(400,12); c.fillStyle='rgba(244,239,228,.78)'; c.textAlign='right'; c.fillText(n===4&&v>0?'+'+v:nn(v),a.l-6,TY(v)+4); } }
+  for(let t=0;t<=T;t++){ c.strokeStyle='rgba(244,239,228,.09)'; c.beginPath(); c.moveTo(TX(t),a.t); c.lineTo(TX(t),a.b); c.stroke(); if(big&&t%2===0){ c.fillStyle='rgba(244,239,228,.78)'; c.textAlign='center'; c.fillText(t,TX(t),a.b+16); } }
+  c.strokeStyle='rgba(244,239,228,.7)'; c.lineWidth=big?1.5:1; c.beginPath(); c.moveTo(a.l,a.t-3); c.lineTo(a.l,a.b); c.moveTo(a.l,TY(0)); c.lineTo(a.r+3,TY(0)); c.stroke(); if(big){ c.font=PF(400,12); c.fillStyle='rgba(244,239,228,.85)'; c.textAlign='left'; c.fillText(isV?'v（m/s）':'x（m）',6,a.t-18); c.textAlign='right'; c.fillText('t（s）',a.r,a.b+28); }
+  const lw=big?4.5:3; c.textAlign='left';
+  if(n===1){ pLine(c,A,D.N,PC.car,lw); if(big){ D.N.forEach(p=>pDot(c,TX(p[0]),TY(p[1]),4.5,PC.ink,PC.car,2)); pFree(c,A,`第 ${D.tU} 秒迴轉`,D.tU,D.P,[D.N],{s:12,up:36,gap:7}); } }
+  if(n===2){ pLine(c,A,[[0,D.xs],[T,D.xs+D.vs*T]],PC.oth,lw); pLine(c,A,D.N,PC.car,lw); D.Z.forEach(z=>pDot(c,TX(z),TY(D.xs+D.vs*z),big?5.5:3.5,'#fff','#141a33',2)); if(big) pFree(c,A,'交點：位置相同',D.Z[0],D.xs+D.vs*D.Z[0],[D.N,[[0,D.xs],[T,D.xs+D.vs*T]]],{s:12}); }
+  if(n===3){ for(const P of SH3(D)) pLine(c,A,P,'rgba(244,239,228,.28)',big?2:1.2,{dash:[5,5]}); pLine(c,A,D.N,PC.car,lw); pDot(c,TX(D.tk),TY(D.xk),big?6:4,'#141a33',PC.ok,3); if(big) pFree(c,A,`已知：${D.tk} s，${D.xk} m`,D.tk,D.xk,[D.N].concat(SH3(D)),{s:12,col:'#bfe8cf'}); }
+  if(n===4){ pArea(c,A,D.N,0,T,AR_P,AR_N); pLine(c,A,D.N,PC.car,lw); if(big){ pTag(c,`${D.P} m`,TX(D.tz*.5),TY(D.V1*.45),{s:13,box:a,mid:true,dy:-12}); pTag(c,`${D.M} m`,TX((D.tz+T)/2),TY(-D.V2*.45),{s:13,box:a,mid:true,dy:-12}); } }
+  if(n===5){ c.fillStyle='rgba(90,169,240,.34)'; c.fillRect(TX(0),TY(D.v),TX(D.r)-TX(0),TY(0)-TY(D.v)); c.fillStyle=AR_P; c.beginPath(); c.moveTo(TX(D.r),TY(0)); c.lineTo(TX(D.r),TY(D.v)); c.lineTo(TX(D.r+D.tb),TY(0)); c.closePath(); c.fill(); pLine(c,A,[[0,D.v],[D.r,D.v],[D.r+D.tb,0]],PC.car,lw); if(big){ pTag(c,`反應 ${D.R} m`,TX(D.r/2),TY(D.v),{s:12,box:a,mid:true,dy:-30,col:'#b5dafc'}); pTag(c,`煞車 ${D.B} m`,TX(D.r+D.tb*.36),TY(D.v*.3),{s:12,box:a,mid:true,dy:-12}); } }
+  c.restore(); }
+function pCanvas(cv,fn){ const r=cv.getBoundingClientRect(), d=Math.min(2,devicePixelRatio||1), w=cv.clientWidth||r.width, h=cv.clientHeight||r.height; cv.width=Math.round(w*d); cv.height=Math.round(h*d); const c=cv.getContext('2d'); c.setTransform(d,0,0,d,0,0); fn(c,w,h); }
+const pStamp=o=>o.gold?'完整修復':'修復完成';
+function showRecord(n,isNew,done){ const o=document.createElement('div'), r=PRO.rec[n], K=PREC[n]; o.className='ov rec-ov';
+  o.innerHTML=`<div class="rec${r.gold?' gold':''}${isNew?' new':''}"><div class="rec-h"><div><div class="rec-n">行程紀錄 ${n}</div><h2>${K.t}</h2></div><div class="rec-m">2026-12-31　${pTime(n)}<br>${PDIST[n]}　${PROAD[n]}</div></div>
+   <div class="rec-b"><canvas></canvas><div class="rec-t"><h3>這段紀錄告訴我們</h3><p>${K.key}</p><h3>生活中</h3><p>${K.life}<span class="src">資料：${K.src}</span></p></div></div>
+   <div class="rec-f"><span class="rec-s">${pStamp(r)}</span><span class="rec-d">${r.gold?'每一題都一次就做對':'重玩時每一題都一次做對，就會變成金框'}</span><button class="btn" id="recOk">${isNew?'收進紀錄冊':'關閉'}</button></div></div>`;
+  pEl('app').appendChild(o); const cv=o.querySelector('canvas'), paint=()=>{ if(o.isConnected) pCanvas(cv,(c,w,h)=>pMini(c,0,0,w,h,n,r.d,true)); }; paint(); addEventListener('resize',paint); SFX.reveal();
+  pOnce('recOk',()=>{ SFX.tap(); removeEventListener('resize',paint); o.remove(); done&&done(); }); }
+function showAlbum(){ if(document.querySelector('.alb-ov')) return; const o=document.createElement('div'); o.className='alb-ov'; const k=PRO.done.length, g=[1,2,3,4,5].filter(n=>PRO.rec[n]&&PRO.rec[n].gold).length;
+  o.innerHTML=`<div class="alb"><div class="rec-n">行程紀錄冊</div><h2>${k} / 5 份${g?`，其中 ${g} 份是金框`:''}</h2><p>${k<5?'每完成一關，就修復一份紀錄。點一下可以再看一次。':g<5?'五份紀錄都修復了。重玩時每一題都一次做對，就會變成金框。':'五份紀錄全部完整修復。'}</p><div class="alb-g">${[1,2,3,4,5].map(n=>{ const r=PRO.rec[n]; return `<button class="alb-i${r?(r.gold?' gold':''):' no'}" data-n="${n}" ${r?'':'disabled'}><canvas></canvas><b>紀錄 ${n}</b><span>${r?PREC[n].t:'尚未修復'}</span></button>`; }).join('')}</div><div class="row"><button class="btn" id="albX">關閉</button></div></div>`;
+  document.body.appendChild(o); o.querySelectorAll('.alb-i').forEach(b=>{ const n=+b.dataset.n, r=PRO.rec[n], cv=b.querySelector('canvas'); if(r) pCanvas(cv,(c,w,h)=>pMini(c,0,0,w,h,n,r.d,false)); b.onclick=()=>{ if(document.querySelector('.rec-ov')) return; SFX.tap(); o.style.display='none'; showRecord(n,false,()=>{ o.style.display=''; }); const q=document.querySelector('.rec-ov'); q.classList.add('full'); document.body.appendChild(q); }; }); SFX.tap(); pEl('albX').onclick=()=>{ SFX.tap(); o.remove(); }; o.onclick=e=>{ if(e.target===o) o.remove(); }; }
+function albBtn(){ const b=pEl('albBtn'); b.style.display=PRO.on?'':'none'; b.textContent=`行程紀錄 ${PRO.done.length} / 5`; }
+
+/* ---------- 存檔（只存在這台平板的瀏覽器，不存座號）---------- */
+const PSAVE='yoyoTaipei-pro-v1', PROUTE='yoyoTaipei-route';
+const pInt=a=>Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=1&&n<=5):[];
+// 讀回來的紀錄缺資料就當作還沒修復，不讓壞掉的存檔卡住遊戲
+const PKEY=[0,['T','tU','P'],['T','xs','vs'],['T','tk','xk'],['T','P','M','tz','V1','V2'],['v','r','tb','R','B']];
+function pGood(n,d){ const ok=a=>Array.isArray(a)&&a.length>1&&a.every(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite)); return !!d&&PKEY[n].every(k=>Number.isFinite(d[k]))&&(n===5||ok(d.N))&&(n!==2||(Array.isArray(d.Z)&&d.Z.length>0&&d.Z.every(Number.isFinite))); }
+function proSave(){ try{ localStorage.setItem(PSAVE,JSON.stringify({v:1,done:PRO.done,cur:PRO.cur,best:PRO.best,rec:PRO.rec,visited:[...MAP.visited]})); }catch(e){} }
+function proRead(){ try{ const d=JSON.parse(localStorage.getItem(PSAVE)||'null'); if(!d||d.v!==1) return null; const rec={}, best={}; for(let n=1;n<=5;n++){ const r=d.rec&&d.rec[n]; if(r&&pGood(n,r.d)&&pInt(d.done).includes(n)){ rec[n]={gold:!!r.gold,d:r.d}; best[n]=(Array.isArray(d.best&&d.best[n])?d.best[n]:[]).map(v=>v==='ok'?'ok':'dim'); } } return {done:Object.keys(rec).map(Number),cur:pInt([d.cur])[0]||0,rec,best,visited:pInt(d.visited)}; }catch(e){ return null; } }
+function proWipe(){ try{ localStorage.removeItem(PSAVE); }catch(e){} }
+
+/* ---------- 進入、關卡開始與結束 ---------- */
+function proEnter(n){ PRO.on=true; document.body.classList.add('pro'); Object.assign(STN_NAME,PNAME); POST.got=new Set(); MAP.visited=new Set(); const d=proRead(); if(d){ PRO.done=d.done; PRO.cur=d.cur; PRO.rec=d.rec; PRO.best=d.best; MAP.visited=new Set(d.visited); } pEl('title').style.display='none'; albBtn(); resize(); if(n==='end') proEnding(); else proStart(n); }
+function proReset(){ clearOv(); hideEnding(); tick=null; PRO.busy=false; pPid=pTgt=null; scene.classList.remove('lost','weak','fixed','split'); if(PLV[PRO.n].three){ init3D(); show3D(true); } else show3D(false); lever.style.display='none'; lever.classList.remove('hint','ro'); W.mode='pro'; W.recLabel=null; W.noVig=true; W.ref=false; W.guide=false; W.endNote=''; W.marks=null; W.rec=0; W.recOn=false; W.lane=0; W.face=1; W.light1=W.light2='green'; W.proLane=0; W.oneLight=false; W.pro=W.proTop=W.proHud=W.proDrag=W.flag=null; W.hud=''; W.truckOn=false; EGG.scootOn=false; EGG.catT=0;
+  G.pro=null; for(const k of ['active','hl','target','segs','wrong','trace','scrub','l3pts','vedit','sweep','trap','vwrong']) G[k]=null; G.pts=[]; G.vbars=[]; G.cur=-1; G.band=false; }
+function proStart(n){ const L=PLV[n]; PRO.n=n; PRO.k=0; PRO.set=1; PRO.res=[]; PRO.cur=n; PRO.R=PRO.D=null; proSave(); proReset(); setPanel(''); stage(`高手路線　第 ${n} 關　${PNAME[n]}`); dots(L.items.length,[],0); W.scene=PSCENE[n]; daySkyC=null; W.road=PROAD[n]; W.clock0=PCLK[n]; W.place=`${PDIST[n]}　${PROAD[n]}`; W.carX=20; follow(); dirty=true;
+  transit(n,()=>{ if(L.three){ proSplit(true); xtShow(true); } else resize(); railBuild('行程紀錄',[1,2,3,4,5]); for(const k of PRO.done) railFill(k-1,PRO.rec[k].gold); railNow(n-1); proAsk(); proLock(true); G.pro&&(G.pro.wait=true);
+    overlay(`<div class="eb">高手路線　第 ${n} 關｜${AREA[n].d}・${AREA[n].spot}</div><h1>${PNAME[n]}</h1><p class="story">${L.story}</p>${steps(L.steps)}<div class="note">${L.three&&!V3.ok?'這台裝置不支援 3D，改用側視畫面，玩法相同。':''}${L.note}</div><div class="row"><button class="btn" id="proGo">開始</button></div>`);
+    pOnce('proGo',()=>{ SFX.tap(); clearOv(); proAsk(); }); }); }
+function proFinish(){ const n=PRO.n, res=PRO.res.slice(), g=res.filter(r=>r==='ok').length, gold=g===res.length, old=PRO.rec[n], og=PRO.best[n]?PRO.best[n].filter(r=>r==='ok').length:-1; stage(`高手路線　第 ${n} 關完成`); SFX.done(); tick=null; W.proDrag=null; if(G.pro) G.pro.lock=true;
+  // 重玩時保留比較好的成績；拿到的金框不會不見
+  if(g>=og) PRO.best[n]=res; PRO.rec[n]={gold:gold||!!(old&&old.gold),d:(!old||gold||!old.gold)&&PRO.R?PRO.R:old.d}; delete PRO.rec[n].d._o; const isNew=!PRO.done.includes(n); if(isNew) PRO.done.push(n); proSave(); albBtn(); const r=PRO.rec[n];
+  const miss=[1,2,3,4,5].filter(k=>!PRO.done.includes(k)), nx=n<5?n+1:0, b=nx?`<button class="btn" id="proTo" data-n="${nx}">開始第 ${nx} 關</button>`:miss.length?`<button class="btn ghost" id="proEnd">先看結局</button><button class="btn" id="proTo" data-n="${miss[0]}">前往第 ${miss[0]} 關</button>`:'<button class="btn" id="proEnd">看結局</button>';
+  setPanel(`<h2>第 ${n} 關完成</h2><div class="stats"><div class="stat"><div class="big">${g}<small>/ ${res.length}</small></div><div class="cap">一次就做對的題數</div></div><div class="stat"><div class="big">${PRO.done.length}<small>/ 5</small></div><div class="cap">修復的行程紀錄</div></div></div><p class="pnote">${gold?'這關每一題都一次就做對，行程紀錄是金框。':r.gold?'之前拿到的金框會保留。':'重玩會換新的數字；每一題都一次做對，紀錄就會變成金框。'}${miss.length&&!nx?`<br>還有第 ${miss.join('、')} 關的紀錄沒有修復。`:''}</p><div class="row"><button class="btn ghost" id="proRe">重玩這一關</button>${b}</div>`);
+  pOnce('proRe',()=>{ SFX.tap(); proStart(n); }); pOnce('proTo',q=>{ SFX.tap(); proStart(+q.dataset.n); }); const en=pEl('proEnd'); if(en) en.onclick=()=>{ SFX.tap(); proEnding(); };
+  showRecord(n,true,()=>{ const [x1,y1]=slotXY(n-1); fly(innerWidth/2,innerHeight*.45,x1,y1,r.gold,()=>railFill(n-1,r.gold)); }); }
+function proGold(){ let g=0,N=0; const L=[1,2,3,4,5].map(n=>{ const b=PRO.best[n], m=PLV[n].items.length, k=b?b.filter(r=>r==='ok').length:0; if(b){ g+=k; N+=m; } return {g:k,n:m,played:!!b}; }); return {g,n:N,L}; }
+function proEnding(){ const T=proGold(), k=PRO.done.length, gd=[1,2,3,4,5].filter(n=>PRO.rec[n]&&PRO.rec[n].gold).length, no=!panel.innerHTML.trim();
+  showEnding(`<div class="eb">高手路線　結局</div><h1>${k<5?'修復進行中':gd===5?'完整修復':'紀錄修復完成'}</h1><p>${k<5?`已經修復 ${k} 份行程紀錄。剩下的幾段路，還等著你推理出來。`:`沒有影像，也沒有提示。你靠線索、斜率和線下面積，把這一天的五段行程全部找了回來。`}</p><p>一次就做對的有 <b>${T.g} / ${T.n}</b> 題，金框紀錄 <b>${gd}</b> 份。</p><div class="row"><button class="btn ghost" id="endBack">${no?'回到封面':'回到遊戲'}</button><button class="btn" id="rcOpen">高手成果卡</button><button class="btn ghost" id="endAlb">行程紀錄冊</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--paper)" href="${BASE_URL}">返回理化實驗基地</a></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="endNew" style="font-size:14px;padding:6px 14px">換下一位同學：清除高手路線的進度</button></div>`,()=>{ pEl('endNew').onclick=e=>{ SFX.tap(); const b=e.currentTarget; if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='再按一次，清除這台平板的高手路線進度'; return; } proWipe(); location.reload(); }; pEl('endBack').onclick=()=>{ SFX.tap(); if(no) location.reload(); else hideEnding(); }; pEl('rcOpen').onclick=()=>{ SFX.tap(); showResultCard(); }; pEl('endAlb').onclick=()=>showAlbum(); if(!document.querySelector('.rc-ov')) showResultCard(); }); }
+
+/* ---------- 高手成果卡 ---------- */
+const PCON=[null,['位移與路徑長的推理'],['由 x-t 圖判斷相遇（交點＝位置相同）','由 x-t 圖判斷相遇（交點＝位置相同）','用斜率比較快慢'],['由 v-t 圖畫出 x-t 圖','由 v-t 圖畫出 x-t 圖'],['速度為 0 與方向改變的時刻','v-t 圖線下面積：位移與路徑長','平均速度與平均速率'],['由敘述畫出 v-t 圖','反應距離與煞車距離','反應距離與煞車距離','車速與煞車距離的關係']];
+function proWeak(){ const c={}; let played=0; for(let n=1;n<=5;n++){ const b=PRO.best[n]; if(!b) continue; played++; b.forEach((v,i)=>{ const k=PCON[n][i]; if(v!=='ok'&&k) c[k]=(c[k]||0)+1; }); } return {played,list:Object.keys(c).map(k=>({k,name:k,n:c[k]})).sort((a,b)=>b.n-a.n)}; }
+const weakConcepts0=weakConcepts; weakConcepts=function(){ return PRO.on?proWeak():weakConcepts0(); };
+const drawRC0=drawRC; drawRC=function(cv){ if(PRO.on) drawProRC(cv); else drawRC0(cv); };
+function drawProRC(cv){ const W=1400,H=788; cv.width=W; cv.height=H; const x=cv.getContext('2d'); if(I.h2&&I.h2.width) x.drawImage(I.h2,0,0,W,H); else { x.fillStyle='#141a3c'; x.fillRect(0,0,W,H); }
+  const rr=(a,b,w,h,r)=>pRR(x,a,b,w,h,r), cx=48,cy=44,cw=640,ch=700, T=proGold(), names=['龍山寺','大稻埕','大直','貓空','信義']; x.save(); x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=30; x.fillStyle='rgba(22,28,62,.88)'; rr(cx,cy,cw,ch,22); x.fill(); x.restore(); x.strokeStyle='rgba(242,168,59,.55)'; x.lineWidth=2.5; rr(cx,cy,cw,ch,22); x.stroke(); x.fillStyle='#f2a83b'; x.fillRect(cx+40,cy,64,4); x.textAlign='left'; x.textBaseline='alphabetic';
+  x.fillStyle='#ffcf7a'; x.font=PF(600,20); x.fillText('理化作業｜直線運動',cx+40,cy+56); x.fillStyle='#fbf6ea'; x.font=PF(800,42); x.fillText('悠遊台北　高手成果卡',cx+40,cy+110); x.fillStyle='rgba(244,239,228,.75)'; x.font=PF(500,18.5); x.fillText('只靠線索與圖表，修復 2026-12-31 的五段行程紀錄',cx+40,cy+146);
+  x.fillStyle='rgba(244,239,228,.85)'; x.font=PF(600,22); x.fillText('座號',cx+40,cy+198); x.strokeStyle='rgba(244,239,228,.45)'; x.lineWidth=2; x.beginPath(); x.moveTo(cx+100,cy+202); x.lineTo(cx+230,cy+202); x.stroke(); x.fillStyle='#fff6e0'; x.font=PF(700,28); x.textAlign='center'; x.fillText(RC.seat||'',cx+165,cy+196); x.textAlign='left';
+  x.fillStyle='#ffcf7a'; x.font=PF(600,20); x.fillText('一次就做對',cx+40,cy+254); x.fillStyle='#fbf6ea'; x.font=PF(800,58); x.fillText(String(T.g),cx+40,cy+320); const gw=x.measureText(String(T.g)).width; x.fillStyle='rgba(244,239,228,.7)'; x.font=PF(600,26); x.fillText(`/ ${T.n} 題`,cx+50+gw,cy+320);
+  T.L.forEach((b,i)=>{ const yy=cy+358+i*34, bx=cx+290, bw=220; x.fillStyle='rgba(244,239,228,.84)'; x.font=PF(500,19); x.fillText(`${names[i]}　${PNAME[i+1]}`,cx+40,yy); x.fillStyle='rgba(255,255,255,.08)'; rr(bx,yy-15,bw,16,8); x.fill(); if(b.g){ const gg=x.createLinearGradient(bx,0,bx+bw,0); gg.addColorStop(0,'#f2a83b'); gg.addColorStop(1,'#ffd27a'); x.fillStyle=gg; rr(bx,yy-15,Math.max(16,bw*b.g/b.n),16,8); x.fill(); } x.fillStyle='rgba(244,239,228,.85)'; x.textAlign='right'; x.fillText(b.played?`${b.g} / ${b.n}`:'未完成',cx+cw-40,yy); x.textAlign='left'; });
+  x.fillStyle='#ffcf7a'; x.font=PF(600,20); x.fillText(`修復的行程紀錄　${PRO.done.length} / 5`,cx+40,cy+552); const tw=104,th=72,gap=(cw-80-tw*5)/4; for(let n=1;n<=5;n++){ const tx=cx+40+(n-1)*(tw+gap), ty=cy+572, r=PRO.rec[n]; if(r){ x.fillStyle=r.gold?'#e9b64c':'#f4efe4'; rr(tx-4,ty-4,tw+8,th+8,8); x.fill(); pMini(x,tx,ty,tw,th,n,r.d,false); } else { x.strokeStyle='rgba(244,239,228,.3)'; x.setLineDash([6,5]); x.lineWidth=2; rr(tx,ty,tw,th,6); x.stroke(); x.setLineDash([]); x.fillStyle='rgba(244,239,228,.45)'; x.font=PF(500,15); x.textAlign='center'; x.fillText('未修復',tx+tw/2,ty+th/2+5); } x.fillStyle=r&&r.gold?'#ffcf7a':'rgba(244,239,228,.7)'; x.font=PF(500,14); x.textAlign='center'; x.fillText(r?(r.gold?'完整修復':'修復完成'):names[n-1],tx+tw/2,ty+th+24); x.textAlign='left'; }
+  drawWeak(x,(w,s)=>PF(w,s),rr); x.fillStyle='rgba(244,239,228,.4)'; x.font=PF(500,13); x.textAlign='right'; x.fillText('其哲老師設計',W-18,H-14); x.textAlign='left'; }
+
+/* ---------- 接到原本的繪圖流程（一般路線時完全照舊）---------- */
+const drawGraph1=drawGraph; drawGraph=function(){ if(PRO.on&&G.pro){ gx.save(); G.pro.draw(); gx.restore(); } else if(PRO.on) gx.clearRect(0,0,GW,GH); else drawGraph1(); };
+const drawEggs0=drawEggs; drawEggs=function(g){ drawEggs0(g); if(PRO.on&&W.pro) W.pro(g); };
+const drawCar0=drawCar; drawCar=function(g){ if(!PRO.on){ drawCar0(g); return; } const l=W.lane; W.lane=Math.max(l,W.proLane||0); drawCar0(g); W.lane=l; if(W.proTop) W.proTop(g); };
+// 3D 迴轉時鏡頭會繞過路邊：擋在鏡頭和車子之間的行道樹先淡出，看得到車子轉向
+function pTrees(dt){ if(!V3.ptree){ V3.ptree=V3.scene.children.filter(o=>o.isSprite&&Math.abs(Math.abs(o.position.z)-7.55)<.01); for(const o of V3.ptree){ o.material=o.material.clone(); o.material.alphaTest=.02; } }
+  const c=V3.cam.position, q=V3.car.position, dx=q.x-c.x, dz=q.z-c.z, L=Math.hypot(dx,dz)||1; for(const o of V3.ptree){ const ox=o.position.x-c.x, oz=o.position.z-c.z, a=(ox*dx+oz*dz)/L, b=Math.abs(ox*dz-oz*dx)/L, hid=a>-3&&a<L-1&&b<o.scale.x*.5+2.2&&Math.abs(dz)>5, m=o.material; m.opacity=Math.max(0,Math.min(1,m.opacity+(hid?-1:1)*dt*5)); o.visible=m.opacity>.02; } }
+const render3D0=render3D; render3D=function(dt){ if(PRO.on&&V3.active&&V3.ok) pTrees(dt); render3D0(dt); };
+const drawLight0=drawLight; drawLight=function(xm,state,g,name){ if(PRO.on&&W.oneLight&&xm<STOP1) return; drawLight0(xm,state,g,name); };
+const drawScene0=drawScene; drawScene=function(){ drawScene0(); if(PRO.on&&W.proHud&&loaded>=NIMG){ sx.save(); W.proHud(geo()); sx.restore(); } };
+
+/* ---------- 封面：選路線 ---------- */
+let ROUTE='std'; try{ ROUTE=localStorage.getItem(PROUTE)==='pro'?'pro':'std'; }catch(e){}
+const RSUB={std:pEl('routeSub').innerHTML,pro:'元旦早上要寫理化作業，行車紀錄卻缺了一大半。<br>靠線索和圖表，把五段行程推理回來。'};
+function routeUI(){ document.querySelectorAll('#route button').forEach(b=>{ b.classList.toggle('on',b.dataset.r===ROUTE); b.setAttribute('aria-pressed',b.dataset.r===ROUTE); }); pEl('routeSub').innerHTML=RSUB[ROUTE]; const sb=pEl('startBtn'), box=pEl('resume'); sb.textContent=ROUTE==='pro'?'開始高手路線':'開始遊戲';
+  if(ROUTE==='std'){ resumeUI(); return; } const d=proRead(); if(!d||(!d.done.length&&!d.cur)){ box.style.display='none'; sb.style.display=''; return; }
+  const all=d.done.length===5, un=[1,2,3,4,5].filter(n=>!d.done.includes(n)), nx=all?0:(d.cur&&un.includes(d.cur)?d.cur:un[0]);
+  box.innerHTML=`<p>高手路線已修復 ${d.done.length} / 5 份紀錄。</p><div class="row"><button class="btn" id="rsGo">${all?'看結局與成果卡':`繼續第 ${nx} 關`}</button>${d.done.length?'<button class="btn ghost" id="rsAlb">行程紀錄冊</button>':''}<button class="btn ghost" id="rsNew">重新開始</button></div>`; box.style.display=''; sb.style.display='none';
+  pEl('rsGo').onclick=()=>{ unlock(); SFX.tap(); proEnter(all?'end':nx); }; const al=pEl('rsAlb'); if(al) al.onclick=()=>{ unlock(); PRO.done=d.done; PRO.rec=d.rec; PRO.best=d.best; showAlbum(); };
+  pEl('rsNew').onclick=()=>{ unlock(); SFX.tap(); const b=pEl('rsNew'); if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='確定清除進度'; return; } proWipe(); PRO.done=[]; PRO.rec={}; PRO.best={}; PRO.cur=0; RC.seat=''; proEnter(1); }; }
+document.querySelectorAll('#route button').forEach(b=>b.onclick=()=>{ unlock(); SFX.tap(); ROUTE=b.dataset.r; try{ localStorage.setItem(PROUTE,ROUTE); }catch(e){} routeUI(); titleBg(); });
+for(const [id,n] of [['startBtn',1],['start1',1],['start2',2],['start3',3],['start4',4],['start5',5]]){ const b=pEl(id), f=b.onclick; b.onclick=e=>{ if(ROUTE==='pro'){ unlock(); SFX.tap(); proEnter(n); } else f(e); }; }
+pEl('albBtn').onclick=()=>showAlbum();
+function proAskHome(){ if(pEl('title').style.display!=='none'||pEl('homeAsk')) return; const n=PRO.cur, mid=n&&pEl('proOk'), o=document.createElement('div'); o.id='homeAsk'; o.innerHTML=`<div class="card"><h2>回到首頁？</h2><p>已經修復的 ${PRO.done.length} 份行程紀錄和成績都會保留。${mid?`<br>第 ${n} 關還沒完成，回來時要從第 ${n} 關的開頭重新玩。`:''}</p><div class="row"><button class="btn" id="haNo">繼續玩</button><button class="btn ghost" id="haYes">回到首頁</button></div></div>`; document.body.appendChild(o); SFX.tap(); pEl('haNo').onclick=()=>o.remove(); o.onclick=e=>{ if(e.target===o) o.remove(); }; pEl('haYes').onclick=()=>{ proSave(); location.reload(); }; }
+pEl('titleBtn').onclick=()=>{ if(PRO.on) proAskHome(); else askHome(); };
+routeUI(); titleBg();
 </script>
 </body>
 </html>
